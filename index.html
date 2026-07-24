@@ -393,45 +393,41 @@ line-height: 1.65;
 <div class="paper-card" id="p2">
 <div class="card-head" onclick="toggleCard('p2')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">UltraX: Refining Pre-Training Data at Scale with Adaptive Programmatic Editing</span><span class="new-badge">Jul 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 9, 2026 · arXiv:2607.08646</span></div>
-<div class="paper-authors"><strong>Xinlong Zhao</strong>, Dongsheng Liu, Hengyu Zhao, Zixuan Fu, Zheng Wang, Jie Cai, Jie Zhou, Qiang Ma, Xuanhe Zhou, Xu Han, Yudong Wang, <strong>Zhiyuan Liu</strong> · Tsinghua Univ. / ModelBest / Peking Univ. / SJTU</div>
+<div class="title-row"><span class="paper-title">Neuron-Aware Data Selection for Annotation-Free LLM Self-Distillation</span><span class="new-badge">🇺🇸 Jul 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 2, 2026 · arXiv:2607.02460</span></div>
+<div class="paper-authors"><strong>Zhuowei Chen</strong>, <strong>Xiang Lorraine Li</strong> · University of Pittsburgh</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Xinlong Zhao <small>· Peking University</small></span>
-<span class="achip">Zhiyuan Liu <small>· Tsinghua University</small></span>
-<span class="achip">Dongsheng Liu <small>· ModelBest Inc.</small></span>
-<span class="achip">Xuanhe Zhou <small>· Shanghai Jiao Tong Univ.</small></span>
+<span class="achip">Zhuowei Chen <small>· University of Pittsburgh</small></span>
+<span class="achip">Xiang Lorraine Li <small>· University of Pittsburgh (Asst. Professor)</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Rather than filtering pretraining data into keep/discard bins, UltraX programmatically <em>edits</em> low-quality documents at web scale — adaptively rewriting them to recover usable signal instead of throwing it away, and shows this beats filtering-only pipelines on downstream pretraining quality.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Proposes Neuron-OPSD, a data-centric self-distillation framework that uses internal neuron activations — not human or pseudo-labels — to select training data, avoiding the out-of-domain degradation seen in pseudo-label self-evolution methods.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Adaptive programmatic editing pipeline that rewrites — not just filters — low-quality pretraining documents at web scale</li>
-<li>Lightweight, learned edit operators applied per-document rather than a single global quality classifier</li>
-<li>Edit policies iterate against downstream model quality signal, closing the loop between data transformation and training outcome</li>
-<li>Released with an open preview dataset (UltraX-Preview) for reproducibility</li>
+<li>Leverages internal neuron activation patterns as the selection signal for self-distillation training data — no human or pseudo-label supervision required</li>
+<li>Uses activation-based selection for both training-data selection and teacher context construction</li>
+<li>Explicitly targets the out-of-domain degradation failure mode common to pseudo-label self-evolution methods</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Programmatic editing recovers substantial usable data volume that pure filtering would discard</li>
-<li>Edited corpora outperform filtered-only baselines on downstream pretraining quality metrics</li>
-<li>Edit-based curation scales to full web-corpus sizes, not just curated benchmarks</li>
+<li>Outperforms pseudo-label-based self-distillation baselines, especially out-of-domain</li>
+<li>Activation signals correlate with data informativeness even without any label supervision</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Extends the "training data development" pillar of Zha &amp; Hu's framework above by treating curation as an active transformation rather than a binary keep/discard gate — a natural companion to CurateEvo's failure-driven strategy evolution. A thesis could formalize when editing dominates filtering as a function of corpus noise level, or test whether edit-based curation introduces its own systematic biases that filtering avoids.</p>
+<p>A concrete instance of Gap #6 (Foundation Models as Data Auditors) — using a model's own internal activations as the audit signal for what to train on next, rather than an external classifier or human labels. A thesis could formalize which activation statistics are most predictive of downstream training value, or extend this beyond self-distillation to general pretraining data selection. Xiang Lorraine Li runs an active PhD-recruiting lab at Pitt CS.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2607.08646" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2607.02460" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(2);event.stopPropagation()">☆ Save</button>
 </div>
 </div>
@@ -496,42 +492,41 @@ line-height: 1.65;
 <div class="paper-card" id="p4">
 <div class="card-head" onclick="toggleCard('p4')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">Robust Multi-View Classification under Noisy Supervision via Global Anchor Consensus</span><span class="new-badge">Jul 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 18, 2026 · arXiv:2607.18561</span></div>
-<div class="paper-authors"><strong>Yuliang Yang</strong>, Hongzhe Zhang, <strong>Huiru Wang</strong> · Beijing Forestry Univ. / North Univ. of China</div>
+<div class="title-row"><span class="paper-title">When X-ray Features Hurt: Label Noise and Luminosity Overlap in Machine Learning Classification of AGN and Star-forming Galaxies</span><span class="new-badge">🇺🇸 Jul 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 13, 2026 · arXiv:2607.13233</span></div>
+<div class="paper-authors"><strong>Jaymin Ding</strong> · Princeton University</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Yuliang Yang <small>· Beijing Forestry Univ. (College of Science)</small></span>
-<span class="achip">Huiru Wang <small>· Beijing Forestry Univ. (College of Science)</small></span>
-<span class="achip">Hongzhe Zhang <small>· North Univ. of China (School of Software)</small></span>
+<span class="achip">Jaymin Ding <small>· Princeton University</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Proposes GALA (Global Anchor-based Label Auditing) for multi-view classification under noisy labels — builds one stable per-class anchor aggregated across all views, giving a noise-resistant reference point instead of trusting any single view's noisy predictions.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>A striking real-world case of instance-dependent label noise: adding an X-ray flux feature to a Random Forest classifier of active galactic nuclei (AGN) vs. star-forming galaxies actually <em>decreased</em> accuracy from 97.51% to 89.26%, because the BPT-derived training labels are noisiest exactly where X-ray data would help discriminate most.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Constructs a global anchor per class by aggregating representations across all views/samples of that class</li>
-<li>Uses anchor-to-sample consensus distance to audit and down-weight likely-mislabeled instances</li>
-<li>Operates across multiple views jointly rather than per-view noise correction, exploiting cross-view redundancy as an implicit denoising signal</li>
+<li>Random Forest classifier of AGN vs. star-forming galaxies (SFGs), trained with and without an added X-ray flux feature</li>
+<li>Investigates the accuracy drop through both astrophysical and machine-learning lenses</li>
+<li>Shows X-ray luminosities of AGN and SFGs substantially overlap across the canonical 10<sup>42</sup> erg/s threshold in an optically-selected SDSS sample</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Outperforms prior multi-view and single-view noise-robust baselines under synthetic and realistic noisy-label settings</li>
-<li>Anchor consensus stays stable even as individual-view noise rates rise, because noise is rarely correlated identically across views</li>
+<li>BPT-derived training labels constitute <strong>instance-dependent label noise</strong>: uncertainty concentrates near the BPT demarcation line — precisely where the new feature would help most</li>
+<li>A genuinely informative feature can hurt accuracy when training labels are noisiest exactly in the region that feature would clarify</li>
+<li>A rare, concrete single-domain demonstration of IDN outside the usual vision/NLP benchmarks</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Offers a cross-view consensus alternative to the loss-correction/sample-selection toolbox that dominates single-view label-noise research (per the survey above) — directly relevant to Gap #1 (Instance-Dependent Label Noise), since anchor consensus is implicitly noise-pattern-aware without an explicit instance-dependent noise model. A thesis could formalize when multi-view consensus provably out-denoises single-view correction, or extend GALA to the weakest case: only two views.</p>
+<p>Directly validates Gap #1 below — IDN testbeds are almost all vision benchmarks (CIFAR-10N, Clothing1M); this is a real astrophysics case. A thesis could build a general diagnostic for "when does a new feature interact badly with label noise concentrated near a decision boundary" and test it across scientific domains (astronomy, genomics, remote sensing) where labels come from imperfect physical proxies rather than human annotation.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2607.18561" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2607.13233" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(4);event.stopPropagation()">☆ Save</button>
 </div>
 </div>
@@ -551,42 +546,43 @@ line-height: 1.65;
 <div class="paper-card" id="p5">
 <div class="card-head" onclick="toggleCard('p5')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">SFGA: A Statistics-First Gating Architecture with Adjudicative Escalation for Trustworthy SFT Data Procurement</span><span class="new-badge">Jul 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 19, 2026 · arXiv:2607.18960</span></div>
-<div class="paper-authors"><strong>Arther Tian</strong>, Alex Ding, Frank Chen, Simon Wu, Aaron Chan · dGrid AI</div>
+<div class="title-row"><span class="paper-title">MedPMC: A Systematic Framework for Scaling High-Fidelity Medical Multimodal Data for Foundation Models</span><span class="new-badge">🇺🇸 Jul 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 8, 2026 · arXiv:2607.07673</span></div>
+<div class="paper-authors"><strong>Hyunjae Kim</strong> · Yale University; Pan Xiao · Washington Univ. in St. Louis; Dain Kim · Korea University; + 24 co-authors</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Arther Tian <small>· dGrid AI</small></span>
-<span class="achip">Alex Ding <small>· dGrid AI</small></span>
-<span class="achip">Aaron Chan <small>· dGrid AI</small></span>
+<span class="achip">Hyunjae Kim <small>· Yale University</small></span>
+<span class="achip">Pan Xiao <small>· Washington University in St. Louis</small></span>
+<span class="achip">Dain Kim <small>· Korea University</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>A production-oriented data-quality gating pipeline for SFT data procurement — cheap statistical filters handle the bulk of incoming samples, with an "adjudicative escalation" path routing only ambiguous cases to a costlier, more careful review.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>An automated, continuously-updatable pipeline that transforms permissively-licensed PMC literature into high-fidelity infrastructure for medical multimodal models — applied to 6.1 million PMC articles, it curated 11 million medical image-text pairs, directly addressing the fidelity, reproducibility, and clinical-validation gaps in prior PMC-derived datasets.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Statistics-first gate: fast, cheap distributional checks screen the large majority of candidate SFT samples</li>
-<li>Adjudicative escalation: samples that fail to clear the statistical gate confidently are escalated to a costlier adjudication step rather than auto-accepted/rejected</li>
-<li>Designed explicitly for SFT data procurement at production scale, where full manual/LLM-judge review of every sample is cost-prohibitive</li>
+<li>Five-stage pipeline — initial screening, multi-panel figure detection, multi-panel figure separation, caption separation and alignment, medical figure classification — each handled by a purpose-built model</li>
+<li>Applied to 6.1 million PMC articles published through June 2024, yielding 11 million medical image-text pairs</li>
+<li>Manual evaluation by five annotators, including three medical experts, to validate curated data quality</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Tiered gating substantially cuts the cost of maintaining SFT data quality versus reviewing every sample at the same expensive tier</li>
-<li>Escalating only ambiguous cases preserves most of the quality benefit of full adjudication at a fraction of the cost</li>
+<li>95.3% of curated images judged medically relevant by expert annotators</li>
+<li>Strong per-stage performance (initial screening F1=93.2, multi-panel detection F1=96.5, figure separation mAP=89.8)</li>
+<li>Framework surfaces 1M+ new medically relevant image-text pairs per year since 2020 — a sustainable, continuously-updatable data source rather than a one-off release</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>A concrete instance of Gap #5 (Online Data Quality for Streaming ML) applied specifically to SFT-data procurement — a thesis could formalize the cost/quality Pareto frontier of tiered gating architectures, or study how escalation thresholds should adapt as the underlying data distribution (and adversarial gaming of the cheap filters) shifts over time.</p>
+<p>A large-scale, expert-validated instance of domain-specific data-quality engineering — a thesis could extend MedPMC's per-stage fidelity evaluation methodology to other high-stakes domains (legal, scientific literature), or study how curation errors at each of the five stages propagate into downstream foundation-model errors.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2607.18960" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2607.07673" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(5);event.stopPropagation()">☆ Save</button>
 </div>
 </div>
@@ -806,44 +802,44 @@ line-height: 1.65;
 <div class="paper-card" id="p10">
 <div class="card-head" onclick="toggleCard('p10')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">A Critical Analysis of Trustworthy AI Tools, Mark Frameworks, and the Implementation Chasms</span><span class="new-badge">Jul 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 16, 2026 · arXiv:2607.15480</span></div>
-<div class="paper-authors"><strong>Michael Papademas</strong>, Xenia Ziouvelou, Kostas Karpouzis, Vangelis Karkaletsis · NCSR Demokritos / Panteion Univ. (Greece)</div>
+<div class="title-row"><span class="paper-title">Prismata: Confining Cross-Site Prompt Injection in Web Agents</span><span class="new-badge">🇺🇸 Jul 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 July 9, 2026 · arXiv:2607.08147</span></div>
+<div class="paper-authors"><strong>Corban Villa</strong>, Alp Eren Ozdarendeli, Sijun Tan, <strong>Raluca Ada Popa</strong> · UC Berkeley</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Michael Papademas <small>· NCSR "Demokritos", Greece</small></span>
-<span class="achip">Xenia Ziouvelou <small>· NCSR "Demokritos", Greece</small></span>
-<span class="achip">Kostas Karpouzis <small>· Panteion University, Athens</small></span>
-<span class="achip">Vangelis Karkaletsis <small>· NCSR "Demokritos", Greece</small></span>
+<span class="achip">Corban Villa <small>· UC Berkeley</small></span>
+<span class="achip">Raluca Ada Popa <small>· UC Berkeley (Professor)</small></span>
+<span class="achip">Sijun Tan <small>· UC Berkeley</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Audits 938 OECD-catalogued tools and trust-mark frameworks meant to operationalize "trustworthy AI" and finds only 24 qualify as genuine trust/quality marks — arguing high-level ethical guidelines still lack concrete, auditable implementation mechanisms, leaving a wide "implementation chasm" between AI ethics policy and engineering practice.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Frames prompt injection in web agents as "Cross-Site Prompting" (XSP) — the agent-era analog of Cross-Site Scripting — and builds a confinement system that constrains what an agent sees and can do based on dynamically-derived trust labels for page content, with no developer annotation required.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Draws on the OECD's comprehensive catalogue of AI tools and trust/quality-mark frameworks (938 entries as of July 2025)</li>
-<li>Critically classifies tools by whether they provide genuine, auditable trust/quality certification versus branding or checklist-style guidance</li>
-<li>Maps gaps between abstract ethical principles (fairness, transparency, accountability) and concrete, implementable/auditable mechanisms</li>
+<li>Dynamic trust derivation: automatically produces permission labels for page content from trust/provenance signals</li>
+<li>Structural confinement guarantees inspired by classical integrity models</li>
+<li>Mechanical confinement enforces labels at runtime by redacting untrusted content and restricting agent capabilities</li>
+<li>Evaluated against published web-agent attacks, including adaptive attackers that iteratively probe the labeling system</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Of 938 catalogued tools, only 24 (~2.6%) function as genuine trust/quality marks with real certification substance</li>
-<li>Most "trustworthy AI" tooling remains abstract guidance rather than concrete, auditable implementation</li>
-<li>Identifies specific "implementation chasms" where policy intent fails to translate into engineering practice</li>
+<li>Substantially reduces attack success across known web-agent prompt-injection attacks while preserving benign task utility</li>
+<li>Drives adaptive-attacker success to zero in reported evaluations</li>
+<li>Requires no developer annotations, making it deployable without per-site configuration</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Directly extends Gap #4 (Unified Trustworthiness Framework) with an empirical, large-scale audit showing why the field's 18 competing definitions (per the bibliometric study above) haven't converged into workable certification — the "implementation chasm" framing gives a thesis a concrete gap to fill: designing a trust-mark framework that is both principled and genuinely auditable, tested against this paper's audit criteria.</p>
+<p>Reframes a core trustworthy-AI problem (agent security) using classical systems-security ideas (integrity models, confinement) rather than purely ML-based defenses — a thesis could formalize the security guarantees Prismata provides, extend the confinement model to multi-agent or tool-use settings beyond web browsing, or study the security/utility tradeoff of aggressive content redaction. Raluca Ada Popa co-directs UC Berkeley's RISE/Sky security lab and is a well-known PhD advisor in this space.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2607.15480" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2607.08147" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(10);event.stopPropagation()">☆ Save</button>
 </div>
 </div>
@@ -1011,53 +1007,54 @@ line-height: 1.65;
 <div class="researchers-grid">
 <div class="rcard">
 <div class="ravatar" style="background:#e8f4fd">👨‍🔬</div>
-<div class="rname">Daochen Zha</div>
-<div class="raffil">Rice University, Houston TX</div>
-<div class="rtags"><span class="rtag">Data-Centric AI</span><span class="rtag">AutoML</span></div>
-</div>
-<div class="rcard">
-<div class="ravatar" style="background:#e8f4fd">👨‍🔬</div>
 <div class="rname">Xia Hu</div>
-<div class="raffil">Rice University, Houston TX</div>
-<div class="rtags"><span class="rtag">Data-Centric AI</span><span class="rtag">Trustworthy AI</span></div>
+<div class="raffil">🇺🇸 Rice University, Houston TX</div>
+<div class="rtags"><span class="rtag">Data-Centric AI</span><span class="rtag">Recruiting PhDs</span></div>
+</div>
+<div class="rcard">
+<div class="ravatar" style="background:#e8f4fd">👩‍🔬</div>
+<div class="rname">Baharan Mirzasoleiman</div>
+<div class="raffil">🇺🇸 UCLA (Assoc. Professor)</div>
+<div class="rtags"><span class="rtag">Data-Centric AI</span><span class="rtag">Coresets</span></div>
 </div>
 <div class="rcard">
 <div class="ravatar" style="background:#fef3e8">👨‍🔬</div>
-<div class="rname">Chen Feng</div>
-<div class="raffil">University College London</div>
-<div class="rtags"><span class="rtag">Label Noise</span><span class="rtag">Vision-Language</span></div>
-</div>
-<div class="rcard">
-<div class="ravatar" style="background:#fef3e8">👨‍🔬</div>
-<div class="rname">Ioannis Patras</div>
-<div class="raffil">Queen Mary University London</div>
-<div class="rtags"><span class="rtag">Label Noise</span><span class="rtag">Computer Vision</span></div>
-</div>
-<div class="rcard">
-<div class="ravatar" style="background:#fdf4ff">👨‍🔬</div>
-<div class="rname">Ilia Shumailov</div>
-<div class="raffil">Oxford / Google DeepMind</div>
-<div class="rtags"><span class="rtag">Synthetic Data</span><span class="rtag">Model Collapse</span></div>
+<div class="rname">Yang Liu</div>
+<div class="raffil">🇺🇸 UC Santa Cruz (Assoc. Professor)</div>
+<div class="rtags"><span class="rtag">Label Noise</span><span class="rtag">Trustworthy ML</span></div>
 </div>
 <div class="rcard">
 <div class="ravatar" style="background:#fff1f2">👨‍🔬</div>
-<div class="rname">Pekka Abrahamsson</div>
-<div class="raffil">Tampere University, Finland</div>
-<div class="rtags"><span class="rtag">Trustworthy AI</span><span class="rtag">SE for AI</span></div>
+<div class="rname">Sanmi Koyejo</div>
+<div class="raffil">🇺🇸 Stanford (Asst. Professor)</div>
+<div class="rtags"><span class="rtag">Trustworthy AI</span><span class="rtag">AI Evaluation</span></div>
 </div>
 <div class="rcard">
-<div class="ravatar" style="background:#f0f9ff">👨‍🔬</div>
-<div class="rname">Dimitrios Tsoumakos</div>
-<div class="raffil">Ionian University, Greece</div>
-<div class="rtags"><span class="rtag">Dataset Quality</span><span class="rtag">Data Shapley</span></div>
+<div class="ravatar" style="background:#fff1f2">👩‍🔬</div>
+<div class="rname">Cynthia Rudin</div>
+<div class="raffil">🇺🇸 Duke University (Professor)</div>
+<div class="rtags"><span class="rtag">Trustworthy AI</span><span class="rtag">Interpretability</span></div>
+</div>
+<div class="rcard">
+<div class="ravatar" style="background:#f0fdf4">👨‍🔬</div>
+<div class="rname">Aditya Parameswaran</div>
+<div class="raffil">🇺🇸 UC Berkeley (Assoc. Professor)</div>
+<div class="rtags"><span class="rtag">Data Quality</span><span class="rtag">Data Systems</span></div>
+</div>
+<div class="rcard">
+<div class="ravatar" style="background:#fdf4ff">👨‍🔬</div>
+<div class="rname">James Zou</div>
+<div class="raffil">🇺🇸 Stanford (Assoc. Professor)</div>
+<div class="rtags"><span class="rtag">Synthetic Data</span><span class="rtag">Biomedical ML</span></div>
 </div>
 <div class="rcard">
 <div class="ravatar" style="background:#f0f9ff">👩‍🔬</div>
-<div class="rname">Tobias Schaeffter</div>
-<div class="raffil">Charité Berlin / PTB</div>
-<div class="rtags"><span class="rtag">Medical AI</span><span class="rtag">Data Quality</span></div>
+<div class="rname">Ruoxi Jia</div>
+<div class="raffil">🇺🇸 Virginia Tech (Asst. Professor)</div>
+<div class="rtags"><span class="rtag">Dataset Quality</span><span class="rtag">Data Shapley</span></div>
 </div>
 </div>
+<p style="font-size:11px;color:var(--muted);margin-top:10px;">All researchers above are US-based faculty confirmed to be actively advising/recruiting PhD students as of this update (verified via their lab/faculty pages). Listing here doesn't require having a paper featured above — this is a "who to contact" list, refreshed each cycle.</p>
 </div>
 
 </div><!-- /main -->
@@ -1073,27 +1070,27 @@ let activeFilter = 'all';
 let bookmarks = JSON.parse(localStorage.getItem('rp2_bmarks') || '[]');
 const TITLES = {
 1:'Data-centric Artificial Intelligence: A Survey',
-2:'UltraX: Refining Pre-Training Data at Scale with Adaptive Programmatic Editing',
+2:'Neuron-Aware Data Selection for Annotation-Free LLM Self-Distillation',
 3:'Survey on Learning from Data with Label Noise via DNNs',
-4:'Robust Multi-View Classification under Noisy Supervision via Global Anchor Consensus',
-5:'SFGA: Statistics-First Gating Architecture for Trustworthy SFT Data Procurement',
+4:'When X-ray Features Hurt: Label Noise in AGN/SFG Classification',
+5:'MedPMC: Scaling High-Fidelity Medical Multimodal Data for Foundation Models',
 6:'The Effects of Data Quality on ML Performance on Tabular Data',
 7:'AI Models Collapse When Trained on Recursively Generated Data',
 8:'Learning from Synthetic Data without Model Collapse in Iterative Instruction Tuning',
 9:'Mapping Trustworthiness in LLMs: A Bibliometric Analysis',
-10:'A Critical Analysis of Trustworthy AI Tools, Mark Frameworks, and the Implementation Chasms',
+10:'Prismata: Confining Cross-Site Prompt Injection in Web Agents',
 11:'Chunked Data Shapley: Scalable Dataset Quality Assessment',
 12:'An Asymptotic Analysis of the Shapley Value for Dataset Valuation'
 };
 const URLS = {
 1:'https://arxiv.org/abs/2303.10158',
-2:'https://arxiv.org/abs/2607.08646',
-4:'https://arxiv.org/abs/2607.18561',
-5:'https://arxiv.org/abs/2607.18960',
+2:'https://arxiv.org/abs/2607.02460',
+4:'https://arxiv.org/abs/2607.13233',
+5:'https://arxiv.org/abs/2607.07673',
 7:'https://www.nature.com/articles/s41586-024-07566-y',
 8:'https://arxiv.org/abs/2607.17043',
 9:'https://arxiv.org/pdf/2503.04785',
-10:'https://arxiv.org/abs/2607.15480',
+10:'https://arxiv.org/abs/2607.08147',
 11:'https://arxiv.org/abs/2508.16255',
 12:'https://arxiv.org/pdf/2607.03374'
 };
