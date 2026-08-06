@@ -307,6 +307,16 @@ line-height: 1.65;
 .tedit-col { flex: 1; min-width: 190px; }
 select.tstatus-select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; font-weight: 600; background: white; }
 textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; font-family: inherit; resize: vertical; }
+.tpoi-info { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 12px; color: #1e3a5f; margin-bottom: 14px; line-height: 1.6; }
+.tcontact-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tcontact-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--accent-light); color: var(--accent); border-radius: 14px; padding: 3px 10px; font-size: 11px; font-weight: 600; text-decoration: none; }
+.tcontact-chip:hover { background: #d9e9fa; }
+.tcontact-chip.tunavail { background: #f5f5f5; color: #999; font-weight: 500; }
+.tpubs-list { margin-top: 4px; }
+.tpub-item { font-size: 11.5px; color: #444; line-height: 1.6; padding: 3px 0; }
+.tpub-item a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.tpub-item a:hover { text-decoration: underline; }
+.tpub-venue { color: #999; }
 </style>
 </head>
 <body>
@@ -1095,8 +1105,11 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <!-- PHD APPLICATION TRACKER -->
 <div id="phdtracker" style="margin-top:38px;">
 <div class="sec-label">PhD Application Tracker — Fully-Funded US Data-Centric AI Programs, Fall 2027</div>
+<div class="tpoi-info">
+<strong>What's a "POI"?</strong> Professor of Interest — the specific faculty member at each school whose research matches yours, who you'd name in your Statement of Purpose and contact directly, rather than just applying to the department generically. Advisor fit matters more than school rank for PhD admits.
+</div>
 <div class="tracker-note">
-US CS/DS PhD programs are almost universally fully funded (tuition waiver + stipend) — funding isn't usually the filter, advisor fit and active recruiting is. Most lab pages don't post a dated "recruiting Fall 2027" notice yet (it's only Aug 2026) — email every Tier 1/2 POI directly now, mention specific papers of theirs, and ask about Fall 2027 openings. Deadlines cluster Dec 1–15, 2026; decisions typically land Jan–March 2027, so aim for schools with Dec 1 deadlines if targeting a Feb decision.
+US CS/DS PhD programs are almost universally fully funded (tuition waiver + stipend) — funding isn't usually the filter, advisor fit and active recruiting is. Most lab pages don't post a dated "recruiting Fall 2027" notice yet (it's only Aug 2026) — email every Tier 1/2 POI directly now, mention specific papers of theirs, and ask about Fall 2027 openings. Deadlines cluster Dec 1–15, 2026; decisions typically land Jan–March 2027, so aim for schools with Dec 1 deadlines if targeting a Feb decision. Emails/LinkedIn links below are only included where publicly listed or confidently matched — flagged "unconfirmed" where uncertain.
 </div>
 <div class="tracker-tabs" id="ttabs"></div>
 <div id="tcards"></div>
@@ -1215,120 +1228,160 @@ fit:"The lab that originated data-centric AI / weak supervision (Snorkel, data p
 evidence:"weak", evidenceNote:"No dated 'recruiting Fall 2027' statement found this pass — Hazy Research is large and continuously takes students most years. Email directly.",
 funding:"Fully funded (standard Stanford CS PhD: tuition + stipend via RA/TA/fellowship).", deadline:"Dec 1, 2026 (proxy — Stanford CS historically Dec 1–5)",
 reqs:["No GRE","3 LORs","SOP + short-answer essays","TOEFL/IELTS intl.","App fee ~$125 (waivers avail.)"],
+email:"chrismre@cs.stanford.edu", linkedin:null, website:"https://cs.stanford.edu/~chrismre/",
+pubs:[["Data Programming: Creating Large Training Sets, Quickly","NeurIPS 2016","https://arxiv.org/abs/1605.07723"],["Snorkel: Rapid Training Data Creation with Weak Supervision","VLDB 2017","https://arxiv.org/abs/1711.10160"]],
 links:[["Hazy Research","https://hazyresearch.stanford.edu/"],["Stanford CS PhD Admissions","https://cs.stanford.edu/admissions/phd"]] },
 { id:"stanford-schmidt", school:"Stanford University", poi:"Ludwig Schmidt — Asst. Professor, CS & Data Science (moved from UW, 2025)", tier:2,
 fit:"Leads DataComp / DCLM — some of the largest open efforts in dataset curation for foundation models. Direct hands-on dataset-curation research.",
 evidence:"weak", evidenceNote:"Just moved to Stanford — recruiting status for Fall 2027 not yet posted. High-interest lab; email early.",
 funding:"Fully funded (standard Stanford CS/DS PhD).", deadline:"Dec 1, 2026 (proxy)",
 reqs:["No GRE","3 LORs","SOP","TOEFL/IELTS intl.","App fee ~$125"],
+email:null, linkedin:"https://www.linkedin.com/in/ludwig-schmidt-87ba3612/", linkedinNote:"unconfirmed match", website:"https://people.csail.mit.edu/ludwigs/",
+pubs:[["DataComp: In search of the next generation of multimodal datasets","NeurIPS 2023","https://arxiv.org/abs/2304.14108"],["DataComp-LM: In search of the next generation of training sets for language models","2024","https://arxiv.org/abs/2406.11794"]],
 links:[["Profile","https://profiles.stanford.edu/ludwig-schmidt"],["DataComp","https://www.datacomp.ai/"]] },
 { id:"stanford-zou", school:"Stanford University", poi:"James Zou — Assoc. Professor, Biomedical Data Science (+CS/EE)", tier:2,
 fit:"Data-centric AI applied to healthcare/biomedical ML — good if you want a domain specialization alongside the methods focus.",
 evidence:"weak", evidenceNote:"\"We are always looking for talented folks to join us\" — generic evergreen invite, not a dated Fall 2027 commitment.",
 funding:"Fully funded (standard Stanford PhD).", deadline:"Dec 1, 2026 (proxy, BMI/CS varies by dept.)",
 reqs:["No GRE","3 LORs","SOP","TOEFL/IELTS intl."],
+email:"jamesz@stanford.edu", linkedin:"https://www.linkedin.com/in/james-zou-2123a4133/", website:"https://www.james-zou.com/",
+pubs:[["Data Shapley: Equitable Valuation of Data for Machine Learning","ICML 2019","https://arxiv.org/abs/1904.02868"],["DataPerf: Benchmarks for Data-Centric AI Development","NeurIPS 2023","https://arxiv.org/abs/2207.10062"]],
 links:[["Lab site","https://www.james-zou.com/people"]] },
 { id:"rice-hu", school:"Rice University", poi:"Xia Hu — Professor, Computer Science", tier:1,
 fit:"Data mining & ML — automated ML, interpretable ML, network analytics. Co-author of the field-defining Data-Centric AI survey (ACM CSUR 2025).",
 evidence:"strong", evidenceNote:"\"Professor Xia 'Ben' Hu ... is looking for PhD students who are interested in pursuing Data Mining and Machine Learning research.\"",
 funding:"Fully funded (standard Rice CS PhD).", deadline:"Dec 2026 (check Rice CS page — exact Fall 2027 date not yet posted)",
 reqs:["No GRE (check current cycle)","3 LORs","SOP","TOEFL/IELTS intl.","Apply to Rice CS PhD, mention Hu by name"],
+email:"xia.hu@rice.edu", linkedin:"https://www.linkedin.com/in/xia-ben-hu-78923724/", website:"https://cs.rice.edu/~xh37/index.html",
+pubs:[["Data-centric AI: Perspectives and Challenges","SDM 2023","https://arxiv.org/abs/2301.04819"],["Data-centric Artificial Intelligence: A Survey","ACM Computing Surveys 2023","https://arxiv.org/abs/2303.10158"]],
 links:[["Openings page","https://cs.rice.edu/~xh37/jobs.html"],["dczha.com (co-author site)","https://dczha.com/"]] },
 { id:"ucla-mirzasoleiman", school:"UCLA", poi:"Baharan Mirzasoleiman — Assoc. Professor, Computer Science", tier:1,
 fit:"Coresets & data selection for efficient training — one of the most technically precise data-centric AI matches on this list.",
 evidence:"strong", evidenceNote:"\"Prospective PhD Students — I typically recruit 2–3 outstanding PhD students each year ... apply to the CS PhD program at UCLA and mention my name.\"",
 funding:"Fully funded (standard UCLA CS PhD).", deadline:"Dec 2026 (check UCLA CS page — exact Fall 2027 date not yet posted)",
 reqs:["No GRE","3 LORs","SOP","TOEFL/IELTS intl.","Mention Mirzasoleiman by name in SOP"],
+email:"baharan@cs.ucla.edu", linkedin:"https://www.linkedin.com/in/baharanm", website:"https://baharanm.github.io/",
+pubs:[["Coresets for Data-efficient Training of Machine Learning Models (CRAIG)","ICML 2020","https://proceedings.mlr.press/v119/mirzasoleiman20a.html"],["Mini-batch Coresets for Memory-efficient Language Model Training on Data Mixtures","ICLR 2025","https://arxiv.org/abs/2407.19580"]],
 links:[["Openings","https://baharanm.github.io/openings/"]] },
 { id:"vt-jia", school:"Virginia Tech", poi:"Ruoxi Jia — Asst. Professor, ECE (ReDS Lab)", tier:1,
 fit:"Data Shapley / dataset valuation — leading voice in scalable, principled dataset quality scoring.",
 evidence:"strong", evidenceNote:"\"For Prospective Students: I am looking for self-motivated students at all levels, including ... Ph.D. students ... email me your CV and apply through VT ECE.\"",
 funding:"Fully funded (standard VT ECE PhD).", deadline:"Dec 2026 (check VT ECE page — exact Fall 2027 date not yet posted)",
 reqs:["Check GRE policy (ECE-specific)","3 LORs","SOP","TOEFL/IELTS intl.","Apply via VT ECE, email CV to Jia directly"],
+email:"ruoxijia@vt.edu", linkedin:"https://www.linkedin.com/in/ruoxi-jia-354a485a/", website:"https://ruoxijia.net/",
+pubs:[["Towards Efficient Data Valuation Based on the Shapley Value","AISTATS 2019","https://arxiv.org/abs/1902.10275"],["Data Banzhaf: A Robust Data Valuation Framework for Machine Learning","AISTATS 2023 (Oral)","https://arxiv.org/abs/2205.15466"]],
 links:[["Lab site","https://ruoxijia.net/"]] },
 { id:"cmu-xiong", school:"Carnegie Mellon University", poi:"Chenyan Xiong — Assoc. Professor, Language Technologies Institute", tier:1,
 fit:"Explicitly frames research as \"data-centric foundation and language models\" — data curation for pretraining, efficient LLMs.",
 evidence:"strong", evidenceNote:"Group page lists open PhD positions in recent cycles; consistent annual recruiting pattern. Apply via LTI PhD, list him as potential advisor.",
 funding:"Fully funded (LTI/MLD PhD: 5-yr guaranteed tuition + stipend).", deadline:"LTI window opens Sept 9, 2026; MLD early Nov 18 / final Dec 9, 2026",
 reqs:["GRE optional","TOEFL ~100+ intl.","3 LORs","SOP","Resume/CV"],
+email:"cx@cs.cmu.edu", linkedin:"https://www.linkedin.com/in/chenyan-xiong-4a103257", website:"https://www.cs.cmu.edu/~cx/",
+pubs:[["Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval (ANCE)","ICLR 2021","https://arxiv.org/abs/2007.00808"],["Unsupervised Dense Retrieval Training with Web Anchors","SIGIR 2023","https://arxiv.org/abs/2305.05834"]],
 links:[["Faculty page","https://www.cs.cmu.edu/~cx/"],["LTI PhD","https://www.lti.cs.cmu.edu/academics/phd-programs/phd-lti.html"]] },
 { id:"cmu-ippolito", school:"Carnegie Mellon University", poi:"Daphne Ippolito — Asst. Professor, LTI (+ Sr. Research Scientist, Google DeepMind)", tier:2,
 fit:"Training data memorization, data poisoning, effect of data-curation choices on LLM capability.",
 evidence:"moderate", evidenceNote:"Has active current PhD students (e.g. Harshita Diddee), confirming she advises — no explicit dated 'recruiting Fall 2027' statement found.",
 funding:"Fully funded (LTI/MLD PhD).", deadline:"LTI window opens Sept 9, 2026; MLD Dec 9, 2026",
 reqs:["GRE optional","TOEFL intl.","3 LORs","SOP"],
+email:"daphnei@cmu.edu", linkedin:null, website:"https://www.daphnei.com/",
+pubs:[["Deduplicating Training Data Makes Language Models Better","ACL 2022","https://arxiv.org/abs/2107.06499"],["Quantifying Memorization Across Neural Language Models","ICLR 2023","https://arxiv.org/abs/2202.07646"]],
 links:[["Google Research profile","https://research.google/people/daphneippolito/"]] },
 { id:"berkeley-min", school:"UC Berkeley", poi:"Sewon Min — Asst. Professor, EECS (BAIR) + Research Scientist, Ai2", tier:1,
 fit:"LLM pretraining/understanding; builds tools for data and model auditing — strong pretraining-data-curation angle.",
 evidence:"strong", evidenceNote:"\"Prospective Ph.D. students: I take Ph.D. students every year through UC Berkeley EECS ... select 'AI-LANG' as your area, and list me as a potential adviser.\"",
 funding:"Fully funded (standard Berkeley EECS PhD).", deadline:"Dec 1, 2026 (proxy — reopens Sept 2026)",
 reqs:["No GRE (not accepted)","3 LORs","SOP + Personal History Statement","TOEFL/IELTS intl.","Fee waiver program available"],
+email:"sewonm@berkeley.edu", linkedin:"https://www.linkedin.com/in/sewon-min-a4665012a/", website:"https://www.sewonmin.com/",
+pubs:[["Organize the Web: Constructing Domains Enhances Pre-Training Data Curation","ICML 2025","https://arxiv.org/abs/2502.10341"],["Min-K%++: Improved Baseline for Detecting Pre-Training Data from LLMs","2024","https://arxiv.org/abs/2404.02936"]],
 links:[["Homepage","https://www.sewonmin.com/"],["Berkeley EECS Admissions","https://eecs.berkeley.edu/academics/graduate/research-programs/admissions/"]] },
 { id:"berkeley-parameswaran", school:"UC Berkeley", poi:"Aditya Parameswaran — Assoc. Professor, EECS (EPIC Data Lab)", tier:2,
 fit:"Data systems for ML/AI pipelines — more systems-oriented than training-data-curation, but strong data-quality-infrastructure angle.",
 evidence:"strong", evidenceNote:"\"We are always looking for postdocs, PhD, MS, and UG students to join our efforts!\"",
 funding:"Fully funded (standard Berkeley EECS PhD).", deadline:"Dec 1, 2026 (proxy)",
 reqs:["No GRE","3 LORs","SOP","TOEFL/IELTS intl."],
+email:"adityagp@eecs.berkeley.edu", linkedin:"https://www.linkedin.com/in/aditya-parameswaran-0714b63/", website:"https://people.eecs.berkeley.edu/~adityagp/",
+pubs:[["DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing","VLDB 2025","https://arxiv.org/abs/2410.12189"],["Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing","CIDR 2025","https://palimpzest.org/research"]],
 links:[["Homepage","https://people.eecs.berkeley.edu/~adityagp/"]] },
 { id:"uiuc-ma", school:"University of Illinois Urbana-Champaign", poi:"Jiaqi Ma — Asst. Professor, School of Information Sciences / Siebel School", tier:1,
 fit:"Arguably the cleanest technical fit on this list: data attribution, data curation & synthetic data, data compensation/unlearning — \"the data foundations of AI.\"",
 evidence:"moderate", evidenceNote:"Homepage links an \"openings\" page for prospective students; already advises 5 current PhD students — active growing group, no explicit dated statement confirmed.",
 funding:"Fully funded (standard Siebel/CS PhD) — confirm which admitting unit governs funding.", deadline:"Dec 1, 2026, decisions by Mar 15",
 reqs:["3.0/4.0 min GPA","3 LORs","Academic SOP + 250-word Personal Statement","GRE not required","TOEFL/IELTS intl.","$90 app fee"],
+email:"jiaqima@illinois.edu", linkedin:"https://www.linkedin.com/in/jiaqi-ma-884615a7/", linkedinNote:"unconfirmed match", website:"https://jiaqima.github.io/",
+pubs:[["DCA-Bench: A Benchmark for Dataset Curation Agents","KDD 2025","https://arxiv.org/abs/2406.07275"],["GraSS: Scalable Data Attribution with Gradient Sparsification and Sparse Projection","NeurIPS 2025","https://arxiv.org/abs/2505.18976"]],
 links:[["Homepage","https://jiaqima.github.io/"],["Siebel deadlines","https://siebelschool.illinois.edu/admissions/graduate/application-deadlines"]] },
 { id:"wisc-sala", school:"University of Wisconsin–Madison", poi:"Frederic Sala — Asst. Professor, Computer Sciences (Sprocket Lab)", tier:1,
 fit:"Postdoc under Chris Ré at Hazy Research; lab's stated pillars are literally Data-Centric AI, Weak Supervision, Data-Efficient Learning. Excellent pedigree.",
 evidence:"weak", evidenceNote:"No explicit recruiting statement found this pass, but Sprocket Lab is visibly active with multiple current PhD students (2024–2025 papers) — circumstantial evidence he continues to take students. Email directly.",
 funding:"Fully funded — 4-yr funding guarantee, plus up to 4 extra PhD fellowships/year dept-wide.", deadline:"Dec 15, 2026 (proxy)",
 reqs:["GRE not required","3 LORs","SOP (~1–1.5 pages)","TOEFL/IELTS/Duolingo intl.","$75 + $6 intl. processing fee"],
+email:"fredsala@cs.wisc.edu", linkedin:"https://www.linkedin.com/in/frederic-sala-b3a7019/", website:"https://pages.cs.wisc.edu/~fredsala/",
+pubs:[["Universalizing Weak Supervision","ICLR 2022","https://arxiv.org/abs/2112.03865"],["Weak-to-Strong Generalization Through the Data-Centric Lens","ICLR 2025","https://arxiv.org/abs/2412.03881"]],
 links:[["Sprocket Lab","https://sprocketlab.github.io/"],["UW–Madison CS Admissions","https://www.cs.wisc.edu/grad/programs/admissions/"]] },
 { id:"gatech-zhang", school:"Georgia Institute of Technology", poi:"Chao Zhang — Asst. Professor, School of Computational Science & Engineering", tier:2,
 fit:"Research explicitly lists Data-Centric AI alongside Trustworthy AI, LLMs. Advised a PhD thesis titled \"...via Data-centric Lens.\"",
 evidence:"weak", evidenceNote:"No dated recruiting banner found, but active lab with recent PhD graduates and current students — regularly advises. Email directly.",
 funding:"Fully funded (standard GT CoC PhD).", deadline:"Priority Dec 1, 2026; hard deadline ~Dec 15",
 reqs:["GRE optional","TOEFL intl.","3 LORs","SOP"],
+email:"chaozhang@gatech.edu", linkedin:"https://www.linkedin.com/in/chao-zhang-8a246952/", linkedinNote:"low confidence — common name", website:"http://chaozhang.org/",
+pubs:[["BOND: BERT-Assisted Open-Domain NER with Distant Supervision","KDD 2020","https://arxiv.org/abs/2006.15509"],["Fine-Tuning Pre-trained LM with Weak Supervision: A Contrastive-Regularized Self-Training Approach","NAACL 2021","https://arxiv.org/abs/2010.07835"]],
 links:[["Homepage","http://chaozhang.org/"],["GT PhD CS Requirements","https://www.cc.gatech.edu/phd-cs-admissions-requirements"]] },
 { id:"ucsd-kumar", school:"UC San Diego", poi:"Arun Kumar — Assoc. Professor, CSE + Halıcıoğlu Data Science Institute", tier:2,
 fit:"ADALab explicitly lists Data-Centric AI as a core research pillar, alongside ML systems and data management for AI.",
 evidence:"weak", evidenceNote:"No dedicated 'currently recruiting' banner found, but active pipeline of PhD students visible on lab page. Email directly.",
 funding:"Fully funded (standard UCSD CSE PhD).", deadline:"~Sept–mid Dec 2026 (proxy)",
 reqs:["GRE not considered even if submitted","TOEFL intl.","SOP, LORs, transcripts"],
+email:"akk018@ucsd.edu", linkedin:"https://www.linkedin.com/in/arunkumark/", website:"https://cseweb.ucsd.edu/~arunkk/",
+pubs:[["Cerebro: A Data System for Optimized Deep Learning Model Selection","VLDB 2020","https://www.vldb.org/pvldb/vol13/p2159-nakandala.pdf"],["Reimagining Deep Learning Systems Through the Lens of Data Systems","VLDB 2024","https://www.vldb.org/pvldb/vol17/p4531-kumar.pdf"]],
 links:[["ADALab","https://adalabucsd.github.io/"],["Faculty page","https://cseweb.ucsd.edu/~arunkk/"]] },
 { id:"princeton-russakovsky", school:"Princeton University", poi:"Olga Russakovsky — Assoc. Professor, Computer Science", tier:2,
 fit:"Dataset bias, curation, and fairness — mostly computer vision. Strong if you want a CV-specific data-centric angle.",
 evidence:"weak", evidenceNote:"Not independently reconfirmed this pass — verify current recruiting status directly.",
 funding:"Fully funded (standard Princeton CS PhD).", deadline:"Dec 2026 (check Princeton CS page)",
 reqs:["No GRE","3 LORs","SOP","TOEFL/IELTS intl."],
+email:"olgarus@princeton.edu", linkedin:"https://www.linkedin.com/in/olga-russakovsky-07216a14/", linkedinNote:"unconfirmed match", website:"https://www.cs.princeton.edu/~olgarus/",
+pubs:[["REVISE: A Tool for Measuring and Mitigating Bias in Visual Datasets","ECCV 2020 / IJCV 2022","https://arxiv.org/abs/2004.07999"]],
 links:[["Homepage","https://www.cs.princeton.edu/~olgarus/"]] },
 { id:"mit-madry", school:"MIT", poi:"Aleksander Madry — Professor, EECS/CSAIL", tier:3,
 fit:"Data attribution, \"datamodels,\" TRAK (tracing model behavior back to training data) — top-tier technical fit, very high-profile lab.",
 evidence:"weak", evidenceNote:"No explicit 'currently recruiting' statement found — MIT admits by department, advisor matched afterward, so per-professor language is less common here anyway.",
 funding:"Fully funded (~$4,695/mo stipend + tuition + insurance, AY25-26 figures).", deadline:"Dec 1, 2026 (proxy)",
 reqs:["No GRE","3 LORs","Statement of Objectives","TOEFL intl.","Admission by dept/area, advisor matched after"],
+email:"madry@mit.edu", linkedin:"https://www.linkedin.com/in/aleksander-madry-61115b233/", website:"https://people.csail.mit.edu/madry/",
+pubs:[["Datamodels: Predicting Predictions with Training Data","Preprint / ICML-track 2022","https://arxiv.org/abs/2112.01008"],["TRAK: Attributing Model Behavior at Scale","ICML 2023","https://arxiv.org/abs/2303.14186"],["DsDm: Model-Aware Dataset Selection with Datamodels","ICML 2024","https://arxiv.org/abs/2401.12926"]],
 links:[["Madry Lab","https://madrylab.mit.edu/"],["MIT EECS Admissions","https://www.eecs.mit.edu/academics/graduate-programs/admission-process/"]] },
 { id:"uw-bilmes", school:"University of Washington", poi:"Jeff Bilmes — Professor, ECE (adjunct CSE) — MELODI Lab", tier:3,
 fit:"Coresets & submodularity, incl. recent work on LLM benchmark coreset selection. Note: housed in ECE, not the Allen School CSE — confirm admitting department.",
 evidence:"weak", evidenceNote:"No dated recruiting statement found — email bilmes@ece.uw.edu directly and confirm whether students are admitted via ECE or CSE.",
 funding:"Fully funded (standard UW ECE/CSE PhD).", deadline:"Dec 15, 2026 (Allen School proxy; confirm ECE deadline separately)",
 reqs:["GRE not accepted","TOEFL/IELTS/Duolingo intl.","$90 app fee","3 LORs","SOP"],
+email:"bilmes@uw.edu", linkedin:"https://www.linkedin.com/in/jbilmes/", website:"https://people.ece.uw.edu/bilmes/",
+pubs:[["Coresets for Data-efficient Training of Machine Learning Models (CRAIG)","ICML 2020","https://arxiv.org/abs/1906.01827"],["Deep Submodular Functions","NeurIPS 2016","https://arxiv.org/abs/1701.08939"]],
 links:[["MELODI Lab","https://melodi.ece.uw.edu/"]] },
 { id:"cornell-desa", school:"Cornell University", poi:"Chris De Sa — Assoc. Professor, Computer Science", tier:3,
 fit:"Co-author of the original \"Data Programming\" weak-supervision paper with Ratner/Ré. Current focus shifted toward efficient/low-precision ML training.",
 evidence:"weak", evidenceNote:"Cornell CS admits by committee, not per-professor — advisor matched after ~1 year of coursework, so 'is X recruiting' is less meaningful here. List him as an interest in your SOP.",
 funding:"Fully funded — explicit: tuition, health insurance, and stipend for all CS PhD students.", deadline:"Dec 15, 2026",
 reqs:["No GRE","3 LORs","SOP + separate 1,000-word Personal Statement","TOEFL 82 / IELTS 7 intl.","$105 app fee"],
+email:"cdesa@cs.cornell.edu", linkedin:"https://www.linkedin.com/in/chrisdesa/", linkedinNote:"unconfirmed match", website:"https://www.cs.cornell.edu/~cdesa/",
+pubs:[["High-Accuracy Low-Precision Training (HALP)","Preprint 2018","https://arxiv.org/abs/1803.03383"]],
 links:[["Faculty page","https://www.cs.cornell.edu/~cdesa"],["Cornell CS Apply","https://www.cs.cornell.edu/phd-computer-science/apply"]] },
 { id:"michigan-prakash", school:"University of Michigan", poi:"Atul Prakash — Professor, CSE (secondary-interest fit only)", tier:3,
 fit:"Co-authors coreset-selection / dataset-pruning papers, but primary identity is adversarial ML/security — data-centric work is a secondary strand, not his headline focus. Weakest fit on this list.",
 evidence:"weak", evidenceNote:"No recruiting statement found. Consider deprioritizing Michigan unless a stronger data-centric-AI-branded faculty member turns up in further digging.",
 funding:"Fully funded (standard Michigan CSE PhD, 5-yr guarantee).", deadline:"Dec 15, 2026 (historical, Fall-only admission)",
 reqs:["GRE not considered","SOP (3-page limit) + 500-word personal statement","3 LORs","TOEFL intl."],
+email:"aprakash@umich.edu", linkedin:"https://www.linkedin.com/in/atul-prakash-8729a44", website:"https://web.eecs.umich.edu/~aprakash/",
+pubs:[["Coverage-centric Coreset Selection for High Pruning Rates","ICLR 2023","https://arxiv.org/abs/2210.15809"]],
 links:[["dblp","https://dblp.org/pid/p/AtulPrakash.html"],["Michigan CSE How to Apply","https://cse.engin.umich.edu/academics/graduate/admissions/apply/"]] },
 { id:"uw-ratner", school:"University of Washington", poi:"Alex Ratner — Affiliate faculty only (Snorkel AI CEO) — NOT a viable primary advisor", tier:0,
 fit:"Snorkel co-founder, the person most associated with weak supervision in the public eye — but no longer primary/tenure-track UW faculty.",
 evidence:"negative", evidenceNote:"Confirmed absent from the UW CSE tenure-track faculty roster; appears only under 'Affiliate Faculty.' Affiliate faculty typically cannot serve as a student's primary admitting advisor. Do not plan around him as a standalone PI — a tenure-track co-advisor would be required.",
 funding:"N/A — not a viable standalone advisor route.", deadline:"N/A",
 reqs:["Flagged: do not target UW expecting to work primarily with Ratner"],
+email:null, linkedin:null, website:"https://ajratner.github.io/",
+pubs:[],
 links:[["UW CSE Affiliate Faculty","https://www.cs.washington.edu/people/affiliate/"]] }
 ];
 const TSTATUS = ["Researching","Contacting POI","Applying","Submitted","Interview","Decision"];
@@ -1348,6 +1401,19 @@ if (e === "strong") return ["Strong — explicit statement","tev-strong"];
 if (e === "moderate") return ["Moderate — implicit","tev-moderate"];
 if (e === "negative") return ["Negative — do not rely on","tev-negative"];
 return ["Weak — not confirmed, email directly","tev-weak"];
+}
+function tContactHtml(s) {
+var chips = [];
+if (s.email) chips.push('<a class="tcontact-chip" href="mailto:' + s.email + '">✉️ ' + s.email + '</a>');
+else chips.push('<span class="tcontact-chip tunavail">✉️ Not publicly listed</span>');
+if (s.linkedin) chips.push('<a class="tcontact-chip" href="' + s.linkedin + '" target="_blank">🔗 LinkedIn' + (s.linkedinNote ? ' (' + s.linkedinNote + ')' : '') + '</a>');
+else chips.push('<span class="tcontact-chip tunavail">🔗 No LinkedIn found</span>');
+if (s.website) chips.push('<a class="tcontact-chip" href="' + s.website + '" target="_blank">🌐 Website / Portfolio</a>');
+return chips.join('');
+}
+function tPubsHtml(s) {
+if (!s.pubs || s.pubs.length === 0) return '<div class="tfield-val" style="color:#999;">No publications listed (see flag above).</div>';
+return s.pubs.map(function(p) { return '<div class="tpub-item">' + p[0] + ' <span class="tpub-venue">— ' + p[1] + '</span> · <a href="' + p[2] + '" target="_blank">link →</a></div>'; }).join('');
 }
 function renderTracker() {
 const tabs = ["All","Tier 1","Tier 2","Tier 3","Flagged"].concat(TSTATUS);
@@ -1376,7 +1442,9 @@ return '<div class="tcard">' +
 '<div><div class="tfield-label">Funding</div><div class="tfield-val">' + s.funding + '</div></div>' +
 '<div><div class="tfield-label">Fall 2027 deadline</div><div class="tfield-val">' + s.deadline + '</div></div>' +
 '</div>' +
-'<div class="tfield-label">Requirements</div><div class="treqs">' + s.reqs.map(r=>'<span class="treq">'+r+'</span>').join('') + '</div>' +
+'<div class="tfield-label">Contact</div><div class="tcontact-row">' + tContactHtml(s) + '</div>' +
+'<div class="tfield-label" style="margin-top:10px;">Key publications</div><div class="tpubs-list">' + tPubsHtml(s) + '</div>' +
+'<div class="tfield-label" style="margin-top:10px;">Requirements</div><div class="treqs">' + s.reqs.map(r=>'<span class="treq">'+r+'</span>').join('') + '</div>' +
 '<div class="tlinks">' + s.links.map(l=>'<a href="'+l[1]+'" target="_blank">'+l[0]+' →</a>').join('') + '</div>' +
 '<div class="tedit-row">' +
 '<div class="tedit-col"><div class="tfield-label">Your status</div><select class="tstatus-select" data-id="'+s.id+'">' + TSTATUS.map(o=>'<option value="'+o+'" '+(o===status?'selected':'')+'>'+o+'</option>').join('') + '</select></div>' +
