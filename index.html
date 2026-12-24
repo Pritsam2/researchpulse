@@ -449,46 +449,48 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p2">
 <div class="card-head" onclick="toggleCard('p2')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">SROT: Semi-Relaxed Optimal Transport for Targeted Instruction Data Selection</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 11, 2026 · arXiv:2612.18543</span></div>
-<div class="paper-authors">Chengshuo Du, Meizhi Yu, Wenxuan Zhong, <strong>Ping Ma</strong> · University of Georgia; <strong>Cheng Meng</strong> · Renmin University of China (corresponding: Ma, Meng)</div>
+<div class="title-row"><span class="paper-title">Quality- and Difficulty-Aware Data Selection for Multilingual Extraction</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 22, 2026 · arXiv:2612.37620</span></div>
+<div class="paper-authors"><strong>Duong Minh Le</strong>, <strong>Wei Xu</strong>, <strong>Alan Ritter</strong> · Georgia Institute of Technology</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Ping Ma <small>· University of Georgia, Statistics (corresponding)</small></span>
-<span class="achip">Wenxuan Zhong <small>· University of Georgia, Statistics</small></span>
-<span class="achip">Cheng Meng <small>· Renmin University of China (corresponding)</small></span>
-<span class="achip">Chengshuo Du</span>
-<span class="achip">Meizhi Yu</span>
+<span class="achip">Duong Minh Le <small>· Georgia Tech</small></span>
+<span class="achip">Wei Xu <small>· Georgia Tech, College of Computing</small></span>
+<span class="achip">Alan Ritter <small>· Georgia Tech, College of Computing</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Selects a subset of a large instruction-tuning pool for a given target task by solving one asymmetric optimal-transport problem: the target distribution must be fully covered, while the mass on each source example is only capped. Examples compete with each other for selection instead of being scored one at a time.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Translating English training data into other languages is a standard way to build multilingual training sets, but translation silently breaks span-level annotations even when the sentence itself reads well. This paper shows that standard machine-translation quality scores miss those label failures, and that selecting translated examples by label correctness <em>and</em> learning difficulty beats selecting on quality alone.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Semi-relaxed optimal transport: target marginal fixed, source marginal relaxed with an upper bound</li>
-<li>Selection weights come from global competition among samples, not additive influence scores or greedy construction</li>
-<li>Efficient Bregman proximal solver</li>
-<li>Theory covers solver convergence, a regret bound for Top-<em>k</em> rounding, and the link between transport matching and target-gradient descent</li>
+<li>Targets extraction tasks (NER, slot filling, relation extraction, span-level hallucination detection) where labels must stay grounded in exact words</li>
+<li>Introduces <strong>label transfer accuracy</strong>, judged by an LLM, to check whether each annotated span survived translation with correct boundaries</li>
+<li>Scores difficulty as the loss of each translated example under a model fine-tuned on the English data only</li>
+<li>Combines the two with a Gaussian weighting that favours a target difficulty percentile (τ=0.4, σ=0.7) rather than simply preferring harder examples</li>
+<li>English data translated into 20 languages with Gemma-3-27B using mark-then-translate; fine-tunes Gemma-3 (1B/4B/12B) and Llama-3.2-3B with QLoRA</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Selected subsets have substantially lower redundancy and higher coverage than strong baselines</li>
-<li>Better downstream performance across diverse tasks and backbones, including Llama-3-8B on BBH, MMLU and TyDiQA</li>
-<li>Shows why independent influence scoring over-selects near-duplicate examples</li>
+<li>Quality-Difficulty selection beats quality-only selection on all 8 multilingual evaluation sets, and on 68 of 72 task–language pairs (significant in 51)</li>
+<li>The advantage is largest for lower-resource and unseen languages: significant gains in 83% of those pairs</li>
+<li>More data-efficient — on 6 of 8 datasets, selection at 0.5× beats the other methods at their best data size</li>
+<li>Standard MT metrics correlate weakly with downstream performance where translation quality is uniformly high but label transfer varies</li>
+<li>Translate-train still beats few-shot prompting on 6 of 8 datasets even for strong multilingual LLMs</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Turns data selection from "score each example" into "optimize the whole subset", which is a natural thesis frame for data-centric post-training. Open directions: scaling the coupling to pretraining-size pools, handling several target tasks at once, and combining transport coverage with label-quality signals so the method does not faithfully match a noisy target set.</p>
+<p>A clean demonstration that <strong>data quality is not one number</strong>: an example can be a faithful translation and a corrupted training label at the same time. The thesis-sized question the paper leaves open is how to estimate label validity without an LLM judge, and how to set the difficulty target automatically per task rather than by a fixed percentile. It also connects directly to Gap #1 — translation-induced label errors are instance-dependent by construction, since they follow the sentence's own structure.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.18543" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.37620" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://github.com/duonglm38/MTDataSelection" target="_blank" class="link-btn secondary">Code</a>
 <button class="bmark-btn" onclick="toggleBmark(2);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(2);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -555,46 +557,47 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p4">
 <div class="card-head" onclick="toggleCard('p4')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">Robust Class-Incremental Learning from Noisy Data</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">AAAI 2027</span><span class="paper-date">📅 December 16, 2026 · arXiv:2612.27500</span></div>
-<div class="paper-authors"><strong>Danishjeet Singh</strong> · Indiana University; Maorong Wang, Nicolas Michel, <strong>Jiangpeng He</strong></div>
+<div class="title-row"><span class="paper-title">Learning from Partially Corrected Labels: Human-in-the-Loop Data Curation with Statistical Guarantees</span><span class="new-badge">Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 22, 2026 · arXiv:2612.37605</span></div>
+<div class="paper-authors"><strong>Ren Yin</strong> · The University of Tokyo &amp; SB Intuitions; Katsuhiko Ishiguro, Masaharu Hirose, Keita Higuchi · SB Intuitions (non-US)</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Danishjeet Singh <small>· Indiana University</small></span>
-<span class="achip">Maorong Wang</span>
-<span class="achip">Nicolas Michel</span>
-<span class="achip">Jiangpeng He</span>
+<span class="achip">Ren Yin <small>· University of Tokyo / SB Intuitions</small></span>
+<span class="achip">Katsuhiko Ishiguro <small>· SB Intuitions</small></span>
+<span class="achip">Masaharu Hirose <small>· SB Intuitions</small></span>
+<span class="achip">Keita Higuchi <small>· SB Intuitions</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Studies what happens when a pre-trained model learns new classes over time from wrongly labeled data and cannot store old images. Wrong labels corrupt the classifier and the saved class statistics, and later updates make those statistics stale. Reliable Learning and Transport (RLT) is a lightweight add-on that addresses both problems.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Modern annotation is mostly review: a model proposes a label and a human keeps, fixes or rejects it. That workflow leaves before/after correction pairs that conventional noisy-label learning throws away. The paper formalizes this as Learning from Partially Corrected Labels and proves those pairs change what is statistically knowable about instance-dependent noise.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Scores the reliability of each sample from its neighbors in feature space</li>
-<li>Uses that one score to weight the training loss, the stored class statistics, and the feature pairs that estimate drift</li>
-<li>Chooses the strength of each transport step on held-out pairs, then refits the classifier on balanced sampled features</li>
-<li>Attaches to prompt- and LoRA-based methods and stores no old images</li>
+<li>Defines the PCL setting: every instance carries a possibly noisy label, and an audited subset additionally reveals its correction</li>
+<li>Identifiability result: the noise process is generally <em>not</em> identifiable from noisy labels alone, but partial correction pairs make the correction process identifiable under mild audit conditions</li>
+<li>Builds a learning framework on that result with finite-sample guarantees and an O(1/√n_e)-type correction-estimation rate</li>
+<li>Evaluated on image and text data, including human-noise benchmarks and real historical curation logs</li>
+<li>Carried into a live annotation pipeline through a prospective user study</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Improves every noisy-label setting evaluated, across eight methods on three datasets</li>
-<li>Gains in average accuracy of up to 61.9 points (InfLoRA, CIFAR-100 Superclass, 60% noise)</li>
-<li>Generally preserves accuracy when labels are clean</li>
-<li>Stated limits: all noise tested is synthetic, and the score raises many false alarms on fine-grained data</li>
+<li>Correction histories are reusable supervision, not disposable workflow exhaust</li>
+<li>Audited corrections break the identifiability barrier that blocks instance-dependent noise estimation from noisy labels alone</li>
+<li>Gains hold on real curation data, not only synthetic flips</li>
+<li>The theory needs audit conditions on which instances get corrected — selection bias in what reviewers choose to fix is the live risk</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Joins two problems usually studied apart: label noise and continual learning. The authors name the gap themselves, since every noise type tested is synthetic. A thesis could test this setting on naturally noisy streams (Gap #1, instance-dependent noise), or design reliability scores that survive clustered errors, where neighbors agree on the wrong label.</p>
+<p>This is the most directly thesis-shaped result of the cycle for <strong>Gap #1 (instance-dependent noise)</strong>: it says what extra observation makes IDN tractable instead of proposing another robust loss. Open directions the user could own: what happens when reviewers audit non-randomly (they fix what looks wrong, which is exactly the hard cases), how to choose which instances to send for correction under a budget, and whether correction pairs from one dataset transfer to another. <em>Affiliation note: no new US-academic label-noise paper appeared in this window; included under the not-a-hard-exclusion policy.</em></p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.27500" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.37605" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(4);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(4);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -615,46 +618,49 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p5">
 <div class="card-head" onclick="toggleCard('p5')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">What Your Policy Cannot See: Robot Data Curation via Observability Estimation</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 17, 2026 · arXiv:2612.29411</span></div>
-<div class="paper-authors"><strong>Tian Gao</strong>, Zhengxu Yan, Anubha Mahajan, Rohan Tan Bhowmik, Joey Hejna, <strong>Dorsa Sadigh</strong>, <strong>Chelsea Finn</strong> · Stanford University</div>
+<div class="title-row"><span class="paper-title">TASK: Scalable Task-Aware Training Set Selection with Kernels</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 23, 2026 · arXiv:2612.38090</span></div>
+<div class="paper-authors">Youhui Ye, Liang Shi, Lanxin Xiang, Xueying Liu, <strong>Feng Guo</strong> · Virginia Tech (Transportation Institute &amp; Department of Statistics)</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Tian Gao <small>· Stanford University (corresponding)</small></span>
-<span class="achip">Joey Hejna <small>· Stanford University</small></span>
-<span class="achip">Dorsa Sadigh <small>· Stanford University</small></span>
-<span class="achip">Chelsea Finn <small>· Stanford University</small></span>
+<span class="achip">Feng Guo <small>· Virginia Tech (corresponding)</small></span>
+<span class="achip">Youhui Ye <small>· Virginia Tech Transportation Institute</small></span>
+<span class="achip">Liang Shi <small>· Virginia Tech, Statistics</small></span>
+<span class="achip">Lanxin Xiang <small>· Virginia Tech, Statistics</small></span>
+<span class="achip">Xueying Liu <small>· Virginia Tech</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Identifies a data-quality defect most curation misses: a demonstration can succeed and still be bad training data if the recorded observations leave out what the operator used to choose the action. FOCUS scores this "observability" and filters out demonstrations that would teach the model ambiguous behavior.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Large collected datasets carry a lot of redundancy and noise, so what to train on is itself a modelling decision. TASK selects a training subset through a kernel objective that trades off how well the subset represents the pool against how diverse it is, and makes the computation linear in pool size through a landmark-based low-rank approximation.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Measures conditional mutual information between an auxiliary observation and the action, given what the policy can see</li>
-<li>Ranks demonstrations by the resulting observability score and trains on the top-ranked ones</li>
-<li>Needs no human annotation and no additional sensors at deployment</li>
-<li>Tested on two simulated and four real-robot manipulation tasks</li>
+<li>Learns selection weights from a kernel objective balancing representativeness and diversity across the candidate pool</li>
+<li>Low-rank kernel approximation built from a small set of landmark cases gives linear time under a fixed landmark budget</li>
+<li>Learned weights drive stochastic sampling of the final training subset rather than a hard top-k cut</li>
+<li>Evaluated across several downstream tasks, data modalities and selection budgets</li>
+<li>Released as a Python package</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Policy success improves by an average of 20.5 percentage points over training on the full dataset</li>
-<li>Achieved while keeping only 60% of the demonstrations</li>
-<li>Scores generally agree with human judgments of observability</li>
-<li>Main limit: it can only detect missing information that the auxiliary view reveals</li>
+<li>Ranks in the top two on most metrics at most budgets against competing selection methods</li>
+<li>Improves coverage of rare and underrepresented classes — the usual casualty of redundancy-driven pruning</li>
+<li>Scales to candidate pools beyond 10⁸ samples</li>
+<li>Cuts selection time by orders of magnitude versus comparable methods</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>A clear example of <strong>model-relative data quality</strong>: the same example can be clean for one model and ambiguous for another, depending on what each can observe. A thesis could carry the idea beyond robotics, for example to clinical records or text where the annotator saw context that the model never receives. It also gives an information-theoretic account of one source of apparent label noise.</p>
+<p>Useful as the <strong>scalability baseline</strong> for any data-selection chapter: it shows how far a purely geometric, learning-free criterion goes before model-aware signals are needed. The open seam is that representativeness and diversity say nothing about label correctness — combining a kernel coverage term with a noise estimate (Gap #1) is a concrete thesis contribution, as is asking whether rare-class coverage gains survive when the rare classes are also the noisiest.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.29411" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.38090" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://www.vtti.vt.edu/" target="_blank" class="link-btn secondary">VTTI</a>
 <button class="bmark-btn" onclick="toggleBmark(5);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(5);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -770,45 +776,47 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p8">
 <div class="card-head" onclick="toggleCard('p8')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">Semiparametric Regression with Synthetic Data: When Does Distributional Accuracy Suffice?</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 15, 2026 · arXiv:2612.23804</span></div>
-<div class="paper-authors"><strong>Kevin Wang</strong>, Fei Zou, Baiming Zou, <strong>Didong Li</strong> · University of North Carolina at Chapel Hill</div>
+<div class="title-row"><span class="paper-title">A Bayesian Framework for Evaluating Large Language Models as Synthetic Participants</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 21, 2026 · arXiv:2612.35815</span></div>
+<div class="paper-authors">Konstantina Sokratous · University of Missouri; Niels L. Bracher, Jerry M. Huang, <strong>Stefan T. Radev</strong> · Rensselaer Polytechnic Institute; Peter D. Kvam · The Ohio State University</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Kevin Wang <small>· UNC Chapel Hill, Biostatistics</small></span>
-<span class="achip">Fei Zou <small>· UNC Chapel Hill, Biostatistics</small></span>
-<span class="achip">Baiming Zou <small>· UNC Chapel Hill, Biostatistics</small></span>
-<span class="achip">Didong Li <small>· UNC Chapel Hill, Biostatistics (corresponding)</small></span>
+<span class="achip">Stefan T. Radev <small>· Rensselaer Polytechnic Institute</small></span>
+<span class="achip">Konstantina Sokratous <small>· University of Missouri</small></span>
+<span class="achip">Peter D. Kvam <small>· Ohio State University</small></span>
+<span class="achip">Niels L. Bracher <small>· RPI</small></span>
+<span class="achip">Jerry M. Huang <small>· RPI</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Shows that synthetic data can look almost identical to real data and still give wrong answers. A learned distribution can get arbitrarily close to the truth on commonly used metrics while a downstream regression estimate stays inconsistent. The paper states what extra structure is needed and offers three fixes.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Before synthetic responses can stand in for human data, someone has to say which conclusions they can support. This paper builds a measurement framework — generative cognitive models, amortized Bayesian inference and adaptive experimental design — and uses it to compare 924 humans with five LLMs on risky and delayed reward choices.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Theoretical analysis of a common semiparametric (partially linear) regression setting</li>
-<li>Derives sharp rates linking distributional error to downstream estimation error</li>
-<li>Three remedies: preserve the relevant relationships during generation, calibrate with information from the real data, or restrict the downstream analysis</li>
-<li>Checked with extensive simulations and real-data applications</li>
+<li>Fits generative cognitive models to both human and LLM response data, with amortized Bayesian inference for efficiency</li>
+<li>Measures reliability, human-likeness of inferred preferences, and consistency of a respondent across tasks</li>
+<li>Tests profile prompting (personas) and cross-task response histories as ways to recover human-like variation</li>
+<li>Uses adaptive querying to choose which trials to run next</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Small distributional distance does <strong>not</strong> guarantee valid downstream estimates</li>
-<li>The third remedy needs no change to the generator or to the released data</li>
-<li>Current theory covers continuous confounders and point estimates; confidence intervals are left open</li>
+<li>Synthetic responses are <em>more</em> predictable than human ones — markedly lower variance in risk attitudes and much shallower temporal discounting</li>
+<li>Persona prompting shifts the typical preference but recovers little of the diversity seen in humans</li>
+<li>Giving models their own cross-task history does not restore the human link between risk tolerance and patience</li>
+<li>Adaptive querying reaches low estimation error with 50–75% fewer trials</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Challenges the standard practice of judging synthetic data by distributional similarity alone. A thesis could build <strong>task-aware quality metrics</strong> that certify a synthetic dataset for a stated family of analyses. The authors list concrete next steps: categorical covariates, confidence intervals that account for generator error, and conditions under which causal conclusions carry over.</p>
+<p>Synthetic data that matches the average and loses the tails is the same failure mode as model collapse, measured here on human behaviour instead of token distributions. This is a rigorous template for a thesis chapter on <strong>what synthetic data is licensed to be used for</strong>: fit a generative model, then report which inferences survive. It pairs naturally with the UNC result above — distributional closeness is not sufficient — and suggests variance preservation, not just mean fidelity, as a quality criterion for generated corpora.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.23804" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.35815" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(8);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(8);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -881,46 +889,48 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p10">
 <div class="card-head" onclick="toggleCard('p10')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">Hallucination Detection in Diffusion Language Models via Sparse Token Informativeness</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 17, 2026 · arXiv:2612.28946</span></div>
-<div class="paper-authors"><strong>Jimmy Z. Di</strong>, Seongheon Park, Gavin Brown, <strong>Sharon Li</strong> · University of Wisconsin–Madison</div>
+<div class="title-row"><span class="paper-title">SURE: Data-Efficient Safety Guardrailing via Internal Representations and Uncertainty</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 18, 2026 · arXiv:2612.31640</span></div>
+<div class="paper-authors">Hanwen Li, <strong>Chenxi Yuan</strong> · New Jersey Institute of Technology; Jinhao Duan · UNC Chapel Hill; James Diffenderfer, Bhavya Kailkhura · LLNL; Sandeep Madireddy · Argonne; <strong>Kaidi Xu</strong> · Drexel</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Jimmy Z. Di <small>· UW–Madison</small></span>
-<span class="achip">Seongheon Park <small>· UW–Madison</small></span>
-<span class="achip">Gavin Brown <small>· UW–Madison</small></span>
-<span class="achip">Sharon Li <small>· UW–Madison</small></span>
+<span class="achip">Chenxi Yuan <small>· New Jersey Institute of Technology (corresponding)</small></span>
+<span class="achip">Kaidi Xu <small>· Drexel University (corresponding)</small></span>
+<span class="achip">Hanwen Li <small>· NJIT</small></span>
+<span class="achip">Jinhao Duan <small>· UNC Chapel Hill</small></span>
+<span class="achip">James Diffenderfer &amp; Bhavya Kailkhura <small>· Lawrence Livermore National Laboratory</small></span>
+<span class="achip">Sandeep Madireddy <small>· Argonne National Laboratory</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Diffusion language models write by repeatedly filling in and re-masking tokens, so hallucination detectors built for left-to-right models do not fit them directly. This paper finds that factual answers tend to reveal their key content earlier in the process, and turns that into two detectors that need no training.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Safety interventions inside the generation pipeline tend to buy refusals at the cost of over-refusal on benign prompts. SURE moves the guardrail outside the model: a lightweight classifier on hidden-state representations flags harmful inputs, trained semi-supervised so it needs very few human labels.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Splits each intermediate state into masked and already generated regions and tracks uncertainty over the unresolved part</li>
-<li><strong>Late Mask Entropy:</strong> average masked-region uncertainty near the end of generation</li>
-<li><strong>Token Informativeness:</strong> finds the few token commitments that most change the remaining uncertainty</li>
-<li>Tested on three diffusion models, four QA benchmarks and multiple decoding settings</li>
+<li>Trains a light classifier on the LLM's hidden states, entirely outside the inference pipeline, leaving model capabilities untouched</li>
+<li>Handles label scarcity by querying the target LLM about unlabeled inputs to generate pseudo-labels</li>
+<li>Weights each pseudo-label by three signals: classifier confidence, the LLM's own uncertainty (perplexity of its single-token safety self-assessment), and whether the two agree</li>
+<li>Tested on three open-source LLMs from 8B to 70B parameters, with held-out harm categories</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>Competitive detection from a single generation, with no auxiliary detector to train</li>
-<li>Average entropy over the whole response barely separates factual from hallucinated answers; looking at the right positions does</li>
-<li>The best signal depends on the decoding order</li>
-<li>Detection is harder on TruthfulQA than on TriviaQA and HotpotQA</li>
+<li>Average harmonic-mean score of 88–90% using only 80 labeled samples</li>
+<li>Performance plateaus at about 40 labeled examples — the labeling budget is tiny</li>
+<li>Over 90% accuracy on held-out harm categories, so the representations carry general safety structure rather than category templates</li>
+<li>Beats both inference-time and prior representation-based baselines without degrading general-purpose performance</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>Trustworthiness tools for diffusion language models are at an early stage, so this is a less crowded area than detection for standard LLMs. The authors suggest using these signals to correct an answer while it is still being generated. A thesis could also ask whether late, uncertain commitments trace back to thin or conflicting training data, linking hallucination to data quality.</p>
+<p>A good model of <strong>annotation-efficient trustworthiness</strong>: the contribution is as much a labeling strategy as a safety method, and the uncertainty-weighted pseudo-labeling is reusable well beyond safety. Thesis directions: the pseudo-labels are the model's own judgments, so the guardrail inherits whatever the model is wrong about — measuring and correcting that inheritance is open, as is testing whether the plateau at 40 labels holds when the harmful inputs are adversarial rather than naturally occurring.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.28946" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.31640" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(10);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(10);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -991,48 +1001,47 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="paper-card" id="p12">
 <div class="card-head" onclick="toggleCard('p12')">
 <div class="card-main">
-<div class="title-row"><span class="paper-title">Auditing VideoQA Benchmarks</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
-<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 1, 2026 (revised December 16) · arXiv:2612.02628</span></div>
-<div class="paper-authors"><strong>Hao-Tang Tsui</strong>, Zhiqiu Lin, Isaac Li, Jean de Dieu Nyandwi, Siyuan Cen, Kewen Wu, <strong>Deva Ramanan</strong> · Carnegie Mellon University; Abrar Anwar · NVIDIA; Rodolfo Corona · Harvard; Chancharik Mitra · MIT</div>
+<div class="title-row"><span class="paper-title">Seeing or Remembering? Counterfactual Video Edits Reveal the Effects of Data Contamination</span><span class="new-badge">🇺🇸 Dec 2026</span></div>
+<div class="venue-row"><span class="venue-badge">arXiv</span><span class="paper-date">📅 December 19, 2026 · arXiv:2612.32203</span></div>
+<div class="paper-authors"><strong>Yohan Abeysinghe</strong>, Rishie Raj, Sanjoy Chowdhury, <strong>Dinesh Manocha</strong> · University of Maryland, College Park; Shraman Pramanick · Johns Hopkins University</div>
 </div>
 <div class="toggle-btn">▼</div>
 </div>
 <div class="paper-detail">
 <div class="author-chips">
-<span class="achip">Hao-Tang Tsui <small>· Carnegie Mellon University</small></span>
-<span class="achip">Zhiqiu Lin <small>· Carnegie Mellon University</small></span>
-<span class="achip">Deva Ramanan <small>· Carnegie Mellon University</small></span>
-<span class="achip">Rodolfo Corona <small>· Harvard University</small></span>
-<span class="achip">Chancharik Mitra <small>· MIT</small></span>
-<span class="achip">Abrar Anwar <small>· NVIDIA</small></span>
+<span class="achip">Yohan Abeysinghe <small>· University of Maryland, College Park</small></span>
+<span class="achip">Dinesh Manocha <small>· University of Maryland, College Park</small></span>
+<span class="achip">Sanjoy Chowdhury <small>· UMD</small></span>
+<span class="achip">Rishie Raj <small>· UMD</small></span>
+<span class="achip">Shraman Pramanick <small>· Johns Hopkins University</small></span>
 </div>
-<div class="sum-box"><h4>📋 Summary</h4><p>Audits seven widely used video question-answering benchmarks and finds that 20% to over 50% of the audited samples have a problem: a wrong label, several correct options, no correct option, or an answer that does not need the video. Re-scoring leading models on the clean subsets can change the leaderboard.</p></div>
+<div class="sum-box"><h4>📋 Summary</h4><p>Contamination studies usually ask whether a model has seen a benchmark item. This one asks what seeing it <em>did</em>: it edits the visual evidence a question depends on, then checks whether a model that scores higher on the original actually answers the edited version correctly.</p></div>
 <div class="detail-grid">
 <div class="dbox">
 <h4>📐 Methodology</h4>
 <ul>
-<li>Turns Grice's four maxims of cooperative communication (Quality, Manner, Relation, Quantity) into concrete sample-validity checks</li>
-<li>Six annotators; two independent annotations per sample, then adjudication and a final review</li>
-<li>Re-evaluates leading vision-language models on the verified subsets</li>
-<li>Trains VidCheck, a model that flags problematic samples automatically</li>
+<li>Introduces CoVE, a set of workflows for editing answer-critical objects, appearance and scene text in videos while leaving unrelated content intact</li>
+<li>Measures models before and after fine-tuning on the original video–question–answer examples, on both originals and edited counterparts</li>
+<li>Also tests exposure to the questions and answers <em>without</em> the videos, isolating text-only memorization</li>
+<li>Six configurations across Qwen3.5 (9B, 27B), Molmo2 and InternVL3.5</li>
 </ul>
 </div>
 <div class="dbox">
 <h4>💡 Key Findings</h4>
 <ul>
-<li>At least 20% of audited samples are flawed in every benchmark, and more than 50% in two of them</li>
-<li>Leaderboard rankings can change once flawed samples are removed</li>
-<li>VidCheck raises automatic detection from chance to 0.77–0.91 AUROC across checks</li>
-<li>Annotations, clean subsets, protocol, model and annotation platform are released</li>
+<li>Exposure raises accuracy on original examples while often lowering it on edited ones — the gap is the contamination effect made visible</li>
+<li>After ten epochs, Qwen3.5-9B gains 29.1 points on original scene-text questions and loses 15.5 points on their edited counterparts</li>
+<li>Question-and-answer exposure with no video at all cuts edited accuracy by 13.4 and 12.9 points for the 9B and 27B models</li>
+<li>A higher benchmark score can therefore mean less video understanding, not more</li>
 </ul>
 </div>
 </div>
 <div class="phd-box">
 <h4>🎓 PhD Research Angle</h4>
-<p>A reusable template for dataset auditing: define what makes a sample valid, measure it with careful annotation, then train a model to scale the check. That last step is a working instance of Gap #6 (Foundation Models as Data Auditors). A thesis could extend the criteria to other modalities and open-ended formats, or estimate how much audit effort is needed before a leaderboard ranking can be trusted. Complements C-DaSh above, which scores training data rather than evaluation data.</p>
+<p>Counterfactual editing turns benchmark quality from an audit of items into a <strong>causal test of what a score measures</strong> — a sharper instrument than the contamination detectors that only estimate exposure. Thesis directions: build the edit pipeline for other modalities (tabular, documents, audio), quantify how much editing is needed before a leaderboard claim is trustworthy, and connect the edited-accuracy drop back to the training corpus to say which data caused it. Direct successor to the VideoQA audit this slot carried last cycle, which found flawed items; this one shows those items' scores can be causally hollow.</p>
 </div>
 <div class="paper-links">
-<a href="https://arxiv.org/abs/2612.02628" target="_blank" class="link-btn primary">Read on arXiv →</a>
+<a href="https://arxiv.org/abs/2612.32203" target="_blank" class="link-btn primary">Read on arXiv →</a>
 <button class="bmark-btn" onclick="toggleBmark(12);event.stopPropagation()">☆ Save</button>
 <button class="complete-btn" onclick="toggleComplete(12);event.stopPropagation()">☐ Mark completed</button>
 </div>
@@ -1141,7 +1150,7 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <div class="rtags"><span class="rtag">Dataset Quality</span><span class="rtag">Data Shapley</span></div>
 </div>
 </div>
-<p style="font-size:11px;color:var(--muted);margin-top:10px;">All researchers above are US-based faculty confirmed to be actively advising/recruiting PhD students as of this update (verified via their lab/faculty pages). Listing here doesn't require having a paper featured above — this is a "who to contact" list, refreshed each cycle. <strong>Dec 21, 2026 update:</strong> Xia Hu removed: Rice now lists him as adjunct faculty. Replaced with Jiaqi Ma (UIUC), whose openings page says he is actively recruiting PhD students. Sanmi Koyejo (Stanford) removed: his prospective-students page has no current statement that he is recruiting. Replaced with Angelina Wang (Cornell), who is recruiting PhD students for Fall 2027.</p>
+<p style="font-size:11px;color:var(--muted);margin-top:10px;">All researchers above are US-based faculty confirmed to be actively advising/recruiting PhD students as of this update (verified via their lab/faculty pages). Listing here doesn't require having a paper featured above — this is a "who to contact" list, refreshed each cycle. <strong>Dec 24, 2026 re-verification:</strong> all 8 researchers were re-checked against their own faculty/lab pages this cycle and all still qualify (US professor, explicitly recruiting), so the grid is unchanged — Hao Wang's page now names Spring/Fall 2027 and Angelina Wang's contact page names Fall 2027. <strong>Dec 21, 2026 update:</strong> Xia Hu removed: Rice now lists him as adjunct faculty. Replaced with Jiaqi Ma (UIUC), whose openings page says he is actively recruiting PhD students. Sanmi Koyejo (Stanford) removed: his prospective-students page has no current statement that he is recruiting. Replaced with Angelina Wang (Cornell), who is recruiting PhD students for Fall 2027.</p>
 </div>
 
 <!-- PHD APPLICATION TRACKER -->
@@ -1151,7 +1160,7 @@ textarea.tnotes-area { width: 100%; min-height: 42px; padding: 6px 8px; border-r
 <strong>What's a "POI"?</strong> Professor of Interest — the specific faculty member at each school whose research matches yours, who you'd name in your Statement of Purpose and contact directly, rather than just applying to the department generically. Advisor fit matters more than school rank for PhD admits.
 </div>
 <div class="tracker-note">
-<strong>As of Dec 21, 2026:</strong> only two tracked programs are still open: UC Riverside (Jan 5, 2027, fellowship consideration) and Virginia Tech ECE (Jan 15, 2027, full funding consideration). The rest closed between Dec 1 and Dec 16. US CS/DS PhD programs are almost universally fully funded (tuition waiver + stipend), so advisor fit and active recruiting are the real filters. Decisions typically land Jan–March 2027. Emails/LinkedIn links below are only included where publicly listed or confidently matched — flagged "unconfirmed" where uncertain.
+<strong>As of Dec 24, 2026:</strong> only two tracked programs are still open: UC Riverside (Jan 5, 2027, fellowship consideration) and Virginia Tech ECE (Jan 15, 2027, full funding consideration). The rest closed between Dec 1 and Dec 16. US CS/DS PhD programs are almost universally fully funded (tuition waiver + stipend), so advisor fit and active recruiting are the real filters. Decisions typically land Jan–March 2027. Emails/LinkedIn links below are only included where publicly listed or confidently matched — flagged "unconfirmed" where uncertain.
 </div>
 <div class="tracker-tabs" id="ttabs"></div>
 <div id="tcards"></div>
@@ -1170,28 +1179,28 @@ let activeFilter = 'all';
 let bookmarks = JSON.parse(localStorage.getItem('rp2_bmarks') || '[]');
 const TITLES = {
 1:'Data-centric Artificial Intelligence: A Survey',
-2:'SROT: Semi-Relaxed Optimal Transport for Instruction Data Selection',
+2:'Quality- and Difficulty-Aware Data Selection for Multilingual Extraction',
 3:'Survey on Learning from Data with Label Noise via DNNs',
-4:'Robust Class-Incremental Learning from Noisy Data (RLT)',
-5:'What Your Policy Cannot See: Robot Data Curation (FOCUS)',
+4:'Learning from Partially Corrected Labels (PCL)',
+5:'TASK: Scalable Task-Aware Training Set Selection with Kernels',
 6:'The Effects of Data Quality on ML Performance on Tabular Data',
 7:'AI Models Collapse When Trained on Recursively Generated Data',
-8:'Semiparametric Regression with Synthetic Data: When Does Accuracy Suffice?',
+8:'A Bayesian Framework for Evaluating LLMs as Synthetic Participants',
 9:'Mapping Trustworthiness in LLMs: A Bibliometric Analysis',
-10:'Hallucination Detection in Diffusion Language Models',
+10:'SURE: Data-Efficient Safety Guardrailing via Representations',
 11:'Chunked Data Shapley: Scalable Dataset Quality Assessment',
-12:'Auditing VideoQA Benchmarks'
+12:'Seeing or Remembering? Counterfactual Video Edits and Contamination'
 };
 const URLS = {
 1:'https://arxiv.org/abs/2303.10158',
-2:'https://arxiv.org/abs/2612.18543',
-4:'https://arxiv.org/abs/2612.27500',
-5:'https://arxiv.org/abs/2612.29411',
+2:'https://arxiv.org/abs/2612.37620',
+4:'https://arxiv.org/abs/2612.37605',
+5:'https://arxiv.org/abs/2612.38090',
 7:'https://www.nature.com/articles/s41586-024-07566-y',
-8:'https://arxiv.org/abs/2612.23804',
-10:'https://arxiv.org/abs/2612.28946',
+8:'https://arxiv.org/abs/2612.35815',
+10:'https://arxiv.org/abs/2612.31640',
 11:'https://arxiv.org/abs/2508.16255',
-12:'https://arxiv.org/abs/2612.02628'
+12:'https://arxiv.org/abs/2612.32203'
 };
 function setFilter(topic, btn) {
 activeFilter = topic;
@@ -1292,7 +1301,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "The lab that originated data-centric AI / weak supervision (Snorkel, data programming). Broadest possible fit for the field itself.",
     evidence: "weak",
-    evidenceNote: "Re-checked Dec 21, 2026: Hazy Research site still has no recruiting or leave text. Re-checked Dec 10, 2026: homepage still has no recruiting/leave text. Re-checked Sep 28 and Dec 7, 2026 — still no dated 'recruiting Fall 2027' statement found; Hazy Research's site/blog remains very active but carries no recruiting/'join us' language. Email directly.",
+    evidenceNote: "Re-checked Dec 24, 2026: Hazy Research site still has no recruiting or leave text (the lab blog remains active). Re-checked Dec 21, 2026: unchanged. Re-checked Dec 10, 2026: homepage still has no recruiting/leave text. Re-checked Sep 28 and Dec 7, 2026 — still no dated 'recruiting Fall 2027' statement found; Hazy Research's site/blog remains very active but carries no recruiting/'join us' language. Email directly.",
     funding: "Fully funded (standard Stanford CS PhD: tuition + stipend via RA/TA/fellowship).",
     deadline: "Dec 1, 2026 (confirmed — Stanford CS: applications open October 2026, close December 1, 2026) — CLOSED as of Dec 7",
     reqs: ["No GRE", "3 LORs", "SOP + short-answer essays", "TOEFL/IELTS intl.", "App fee ~$125 (waivers avail.)"],
@@ -1312,7 +1321,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "Leads DataComp / DCLM — some of the largest open efforts in dataset curation for foundation models. Direct hands-on dataset-curation research.",
     evidence: "weak",
-    evidenceNote: "Re-checked Dec 21, 2026: still no recruiting statement, but his MIT-hosted homepage now correctly lists him as a Stanford assistant professor (ludwigsc@stanford.edu). Re-checked Sep 28 and Dec 7, 2026 — still no explicit dated recruiting statement. Stanford Data Science profile confirms he's active faculty (also holds a technical staff role at Anthropic — confirm advising bandwidth directly).",
+    evidenceNote: "Re-checked Dec 24, 2026: still no recruiting statement; his MIT-hosted homepage lists him as a Stanford assistant professor in CS and Stanford Data Science, and also as technical staff at Anthropic and LAION — confirm advising bandwidth directly. Re-checked Dec 21, 2026: unchanged. Re-checked Sep 28 and Dec 7, 2026 — still no explicit dated recruiting statement. Stanford Data Science profile confirms he's active faculty (also holds a technical staff role at Anthropic — confirm advising bandwidth directly).",
     funding: "Fully funded (standard Stanford CS/DS PhD).",
     deadline: "Dec 1, 2026 (confirmed — Stanford CS) — CLOSED as of Dec 7",
     reqs: ["No GRE", "3 LORs", "SOP", "TOEFL/IELTS intl.", "App fee ~$125"],
@@ -1333,7 +1342,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "Data-centric AI applied to healthcare/biomedical ML — good if you want a domain specialization alongside the methods focus.",
     evidence: "moderate",
-    evidenceNote: "Re-confirmed Dec 21, 2026 — his actively-maintained page still states \"We are always looking for talented folks to join us. Feel free to contact me if you are interested to learn more about our research!\" (james-zou.com/people) — explicit and current, though still a generic evergreen invite rather than a dated Fall 2027 commitment.",
+    evidenceNote: "Re-confirmed Dec 24, 2026 — his actively-maintained page still states \"We are always looking for talented folks to join us. Feel free to contact me if you are interested to learn more about our research!\" (james-zou.com/people) — explicit and current, though still a generic evergreen invite rather than a dated Fall 2027 commitment.",
     funding: "Fully funded (standard Stanford PhD).",
     deadline: "Dec 1, 2026 (CS portion confirmed; BMI/CS admitting unit may vary — verify directly) — CS deadline CLOSED as of Dec 7",
     reqs: ["No GRE", "3 LORs", "SOP", "TOEFL/IELTS intl."],
@@ -1373,7 +1382,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Computational foundations of human-AI collaboration; interpretable ML; evaluating and auditing AI-assisted work (coding agents, decision support). A strong interpretability/evaluation-flavored fit adjacent to data-centric AI and directly on the Trustworthy AI / Dataset Quality themes.",
     evidence: "strong",
-    evidenceNote: "Her homepage states explicitly, as of Sep 2026: \"Recruiting PhD students and postdocs (Fall 2027)! I'm excited to be joining UIUC as an Assistant Professor in Fall 2027! I will be recruiting PhD students and postdocs this cycle.\" — an exact, dated match for the user's target cycle.",
+    evidenceNote: "Re-confirmed Dec 24, 2026. Her homepage states explicitly: \"Recruiting PhD students and postdocs (Fall 2027)! I'm excited to be joining UIUC as an Assistant Professor in Fall 2027! I will be recruiting PhD students and postdocs this cycle.\" — an exact, dated match for the user's target cycle.",
     funding: "Fully funded (standard UIUC ECE/Siebel CS PhD) — confirm which admitting unit governs funding.",
     deadline: "Dec 1, 2026 (Info Sci — CLOSED) / Dec 15, 2026 (Siebel CS — CLOSED) — same recurring UIUC windows as the uiuc-ma entry; confirm ECE deadline separately if applying through ECE.",
     reqs: ["Apply through UIUC ECE or Siebel School of CS (applicant's choice)", "3 LORs", "SOP mentioning Valerie Chen by name", "TOEFL/IELTS intl.", "GRE not required (typical for UIUC CS/ECE)"],
@@ -1393,7 +1402,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Coresets & data selection for efficient training — one of the most technically precise data-centric AI matches on this list.",
     evidence: "strong",
-    evidenceNote: "Re-confirmed Dec 21, 2026: openings page says she typically recruits 2–3 PhD students each year, with instructions to email a \"PhD Application\"-subject-lined message with CV, transcript, and research background, or apply to UCLA CS PhD and mention her name.",
+    evidenceNote: "Re-confirmed Dec 24, 2026: openings page says she typically recruits 2–3 PhD students each year, with instructions to email a \"PhD Application\"-subject-lined message with CV, transcript, and research background, or apply to UCLA CS PhD and mention her name.",
     funding: "Fully funded (standard UCLA CS PhD).",
     deadline: "Dec 15, 2026 (recurring — UCLA CS: \"submit the UCLA application for graduate admission by December 15th\"; Fall-only admission; page not explicitly year-labeled for Fall 2027) — CLOSED as of Dec 21",
     reqs: ["No GRE", "3 LORs", "SOP", "TOEFL/IELTS intl.", "Mention Mirzasoleiman by name in SOP"],
@@ -1413,7 +1422,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Data Shapley / dataset valuation — leading voice in scalable, principled dataset quality scoring.",
     evidence: "strong",
-    evidenceNote: "Re-confirmed Dec 21, 2026: still explicitly \"looking for self-motivated students at all levels, including ... Ph.D. students\" — email CV and apply through VT ECE.",
+    evidenceNote: "Re-confirmed Dec 24, 2026: still explicitly \"looking for self-motivated students at all levels, including ... Ph.D. students\" — email CV and apply through VT ECE.",
     funding: "Fully funded (standard VT ECE PhD).",
     deadline: "Jan 15, 2027 for full funding consideration — STILL OPEN (re-checked Dec 21; VT ECE: \"the application deadlines are January 15 for fall admission\"; later final cutoffs Feb 20 intl / Jul 1 domestic; page not year-labeled. An older undated ECE brochure lists Dec 31 as the funding cutoff, so applying by Dec 31 is the safe choice)",
     reqs: ["Check GRE policy (ECE-specific)", "3 LORs", "SOP", "TOEFL/IELTS intl.", "Apply via VT ECE, email CV to Jia directly"],
@@ -1453,7 +1462,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "Training data memorization, data poisoning, effect of data-curation choices on LLM capability.",
     evidence: "moderate",
-    evidenceNote: "Mixed signal, unchanged (re-checked Dec 21, 2026; homepage itself has no student text): her contact page states \"I am not currently taking any interns or additional research mentees. Please do not email me at this time,\" but immediately follows with instructions for prospective PhD applicants to email with \"[INTERESTED EXTERNAL STUDENT]\" in the subject, and separately: \"Are you applying to CMU but have not been admitted yet? Do not email me until you have been admitted.\" Net read: not accepting informal mentee inquiries right now, but still open to formal PhD applicants post-admission.",
+    evidenceNote: "Mixed signal (re-checked Dec 24, 2026: her contact page did not answer an automated check this cycle, so the quoted text below is carried forward from Dec 21 unverified; her homepage still only links to that contact page): her contact page states \"I am not currently taking any interns or additional research mentees. Please do not email me at this time,\" but immediately follows with instructions for prospective PhD applicants to email with \"[INTERESTED EXTERNAL STUDENT]\" in the subject, and separately: \"Are you applying to CMU but have not been admitted yet? Do not email me until you have been admitted.\" Net read: not accepting informal mentee inquiries right now, but still open to formal PhD applicants post-admission.",
     funding: "Fully funded (LTI/MLD PhD).",
     deadline: "Dec 9, 2026, 3 p.m. EST (confirmed — LTI PhD page, Fall 2027 final deadline; early deadline was Nov 18) — CLOSED as of Dec 10",
     reqs: ["GRE optional", "TOEFL intl.", "3 LORs", "SOP"],
@@ -1473,7 +1482,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "LLM pretraining/understanding; builds tools for data and model auditing — strong pretraining-data-curation angle.",
     evidence: "strong",
-    evidenceNote: "Re-confirmed Dec 21, 2026: \"Prospective Ph.D. students: I take Ph.D. students every year through UC Berkeley EECS ... select 'AI-LANG' as your area, and list me as a potential adviser.\"",
+    evidenceNote: "Re-confirmed Dec 24, 2026: \"Prospective Ph.D. students: I take Ph.D. students every year through UC Berkeley EECS ... select 'AI-LANG' as your area, and list me as a potential adviser.\"",
     funding: "Fully funded (standard Berkeley EECS PhD).",
     deadline: "Dec 1, 2026, 8:59 pm PST (confirmed — Berkeley EECS Fall 2027 admissions page) — CLOSED as of Dec 7",
     reqs: ["No GRE (not accepted)", "3 LORs", "SOP + Personal History Statement", "TOEFL/IELTS intl.", "Fee waiver program available"],
@@ -1493,7 +1502,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "Data systems for ML/AI pipelines — more systems-oriented than training-data-curation, but strong data-quality-infrastructure angle.",
     evidence: "strong",
-    evidenceNote: "Re-confirmed Dec 21, 2026: his homepage still states \"We are always looking for postdocs, PhD, MS, and UG students to join our efforts!\" — PhD applicants apply to the PhD program directly.",
+    evidenceNote: "Re-confirmed Dec 24, 2026: his homepage still states \"We are always looking for postdocs, PhD, MS, and UG students to join our efforts!\" — PhD applicants apply to the PhD program directly.",
     funding: "Fully funded (standard Berkeley EECS PhD).",
     deadline: "Dec 1, 2026, 8:59 pm PST (confirmed — Berkeley EECS Fall 2027) — CLOSED as of Dec 7",
     reqs: ["No GRE", "3 LORs", "SOP", "TOEFL/IELTS intl."],
@@ -1513,7 +1522,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Arguably the cleanest technical fit on this list: data attribution, data curation & synthetic data, data compensation/unlearning — \"the data foundations of AI.\"",
     evidence: "strong",
-    evidenceNote: "Re-confirmed Dec 21, 2026: \"I am actively recruiting Ph.D. students ... Please apply to the Ph.D. programs in Information Science and Computer Science at UIUC. The deadlines are respectively Dec. 1 and Dec. 15.\" Also has a fresh NSF CAREER award and 2026 ICML/ACL papers — active, growing group with 5 current PhD students.",
+    evidenceNote: "Re-confirmed Dec 24, 2026 (homepage still points prospective students to his openings page): \"I am actively recruiting Ph.D. students ... Please apply to the Ph.D. programs in Information Science and Computer Science at UIUC. The deadlines are respectively Dec. 1 and Dec. 15.\" Also has a fresh NSF CAREER award and 2026 ICML/ACL papers — active, growing group with 5 current PhD students.",
     funding: "Fully funded (standard Siebel/CS PhD) — confirm which admitting unit governs funding.",
     deadline: "Dec 1, 2026 (Info Sci PhD — CLOSED) / Dec 15, 2026 (CS PhD — CLOSED) — confirmed current on his site, not explicitly Fall-2027-labeled",
     reqs: ["3.0/4.0 min GPA", "3 LORs", "Academic SOP + 250-word Personal Statement", "GRE not required", "TOEFL/IELTS intl.", "$90 app fee"],
@@ -1534,7 +1543,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Postdoc under Chris Ré at Hazy Research; lab's stated pillars are literally Data-Centric AI, Weak Supervision, Data-Efficient Learning. Excellent pedigree.",
     evidence: "moderate",
-    evidenceNote: "Re-checked Dec 21, 2026: still no recruiting or leave text; homepage news is current (ICLR '27, NeurIPS '26, a new Data Foundations of AI initiative). Re-checked Dec 10, 2026: homepage still has no recruiting text; no leave/new-position signals. Re-checked Dec 7, 2026: Sprocket Lab page still has no recruiting text (news through Fall 2026, NeurIPS 2026 papers). No explicit dated recruiting statement, but Sprocket Lab is unambiguously large and active — 8+ current students, 2026 EMNLP/COLM/ICML papers, and a new 2026 DARPA award. Note: also serves as Chief Scientist at Snorkel AI concurrently — confirm advising bandwidth directly. Email directly.",
+    evidenceNote: "Re-checked Dec 24, 2026: Sprocket Lab page still carries no recruiting or leave text; news headings run through Fall 2026. Re-checked Dec 21, 2026: homepage news current (ICLR '27, NeurIPS '26, a new Data Foundations of AI initiative). Re-checked Dec 10, 2026: homepage still has no recruiting text; no leave/new-position signals. Re-checked Dec 7, 2026: Sprocket Lab page still has no recruiting text (news through Fall 2026, NeurIPS 2026 papers). No explicit dated recruiting statement, but Sprocket Lab is unambiguously large and active — 8+ current students, 2026 EMNLP/COLM/ICML papers, and a new 2026 DARPA award. Note: also serves as Chief Scientist at Snorkel AI concurrently — confirm advising bandwidth directly. Email directly.",
     funding: "Fully funded — 4-yr funding guarantee, plus up to 4 extra PhD fellowships/year dept-wide.",
     deadline: "Dec 15, 2026 (UW–Madison Graduate Guide lists the CS PhD fall deadline as December 15 — recurring wording, not year-labeled) — CLOSED as of Dec 21",
     reqs: ["GRE not required", "3 LORs", "SOP (~1–1.5 pages)", "TOEFL/IELTS/Duolingo intl.", "$75 + $6 intl. processing fee"],
@@ -1554,7 +1563,7 @@ const SCHOOLS = [
     tier: 1,
     fit: "Research explicitly lists Data-Centric AI alongside Trustworthy AI, LLMs. Advised a PhD thesis titled \"...via Data-centric Lens.\"",
     evidence: "strong",
-    evidenceNote: "\"Prospective students: I am always looking for strong and motivated students to join our group. If you are interested in working with me, you can either email me or fill out this form.\" (chaozhang.org) — page shows current 2026 pubs (ICML'26, COLM'25). (Caution: do not confuse with a different Chao Zhang at HKUST(GZ) FinTech Thrust who has a separate recruiting notice — this entry is the Georgia Tech CSE Chao Zhang, chaozhang.org.)",
+    evidenceNote: "Re-confirmed Dec 24, 2026 — his CMU LTI page states \"My research group welcomes Ph.D. students, postdoctoral researchers, and undergraduate/graduate interns,\" and that he primarily reviews applicants in LTI's Ph.D. program. \"Prospective students: I am always looking for strong and motivated students to join our group. If you are interested in working with me, you can either email me or fill out this form.\" (chaozhang.org) — page shows current 2026 pubs (ICML'26, COLM'25). (Caution: do not confuse with a different Chao Zhang at HKUST(GZ) FinTech Thrust who has a separate recruiting notice — this entry is the Georgia Tech CSE Chao Zhang, chaozhang.org.)",
     funding: "Fully funded (standard GT CoC PhD).",
     deadline: "December 15 (recurring annual GT CS PhD deadline — Fall 2027 cycle page not yet freshly republished at time of check) — CLOSED as of Dec 21",
     reqs: ["GRE optional", "TOEFL intl.", "3 LORs", "SOP"],
@@ -1575,7 +1584,7 @@ const SCHOOLS = [
     tier: 3,
     fit: "ADALab explicitly lists Data-Centric AI as a core research pillar, alongside ML systems and data management for AI — strong fit on paper; advising bandwidth was in serious question but has a concrete, dated path back.",
     evidence: "moderate",
-    evidenceNote: "Re-checked Dec 21, 2026 — unchanged: ADALab's team page states \"New! 06/26: Arun has been promoted to Full Professor by UC San Diego\" and, under Graduate Students: \"None; I expect to resume advising from Fall 2027\" (adalabucsd.github.io) — matches the user's exact target cycle. His CV still lists him as concurrently \"CTO and Cofounder, RapidFire AI, Inc.\" Confirm his actual advising bandwidth directly before counting on him.",
+    evidenceNote: "Re-checked Dec 24, 2026 — unchanged: ADALab's team page states \"New! 06/26: Arun has been promoted to Full Professor by UC San Diego\" and, under Graduate Students: \"None; I expect to resume advising from Fall 2027\" (adalabucsd.github.io) — matches the user's exact target cycle. His CV still lists him as concurrently \"CTO and Cofounder, RapidFire AI, Inc.\" Confirm his actual advising bandwidth directly before counting on him.",
     funding: "Fully funded (standard UCSD CSE PhD).",
     deadline: "Dec 16, 2026, 11:59 p.m. PST (confirmed — UCSD CSE admissions page: graduate application open \"until December 16, 2026\") — CLOSED as of Dec 21 — confirm Kumar's Fall 2027 advising readiness directly.",
     reqs: ["Confirm active advising status directly before targeting UCSD around Kumar — he plans to resume Fall 2027 but has 0 current students"],
@@ -1595,7 +1604,7 @@ const SCHOOLS = [
     tier: 2,
     fit: "Dataset bias, curation, and fairness — mostly computer vision. Strong if you want a CV-specific data-centric angle.",
     evidence: "weak",
-    evidenceNote: "Re-checked Dec 21, 2026: join-us page unchanged (still process instructions, not a dated recruiting statement). Re-checked Dec 10, 2026: homepage still points prospective students to the join-us page; no leave/sabbatical signals. Re-checked Dec 7, 2026 — no change. Lab's join-us page still gives process instructions rather than a recruiting statement: \"When applying to the Princeton Computer Science PhD program, please (1) declare a specialization in AIML or Vision, and (2) mention Prof. Russakovsky in the application... We look forward to meeting you once you're admitted.\" (visualai.princeton.edu/join-us.html). Lab remains active. Verify current recruiting status directly.",
+    evidenceNote: "Re-checked Dec 24, 2026: join-us page unchanged — still process instructions, with no year or application cycle named. Re-checked Dec 10, 2026: homepage still points prospective students to the join-us page; no leave/sabbatical signals. Re-checked Dec 7, 2026 — no change. Lab's join-us page still gives process instructions rather than a recruiting statement: \"When applying to the Princeton Computer Science PhD program, please (1) declare a specialization in AIML or Vision, and (2) mention Prof. Russakovsky in the application... We look forward to meeting you once you're admitted.\" (visualai.princeton.edu/join-us.html). Lab remains active. Verify current recruiting status directly.",
     funding: "Fully funded (standard Princeton CS PhD).",
     deadline: "Dec 15, 2026 (confirmed Dec 14 — Princeton Graduate School Fall 2027 deadlines table lists Computer Science under December 15; only the CS M.S.E. is not admitting for Fall 2027, the Ph.D. is) — CLOSED as of Dec 21",
     reqs: ["No GRE", "3 LORs", "SOP", "TOEFL/IELTS intl."],
@@ -1636,7 +1645,7 @@ const SCHOOLS = [
     tier: 3,
     fit: "Coresets & submodularity, incl. recent work on LLM benchmark coreset selection. Note: housed in ECE, not the Allen School CSE — confirm admitting department.",
     evidence: "moderate",
-    evidenceNote: "Unchanged Dec 21, 2026 (page itself last updated Oct 31, 2025): dedicated prospective-students page still confirms active status: \"I only take on one or two new doctoral advisees per year... It is quite likely I will [have positions], but I never know... if you want the chance of a position, the best thing is to just apply.\" (people.ece.uw.edu/bilmes/p/pgs/prospective.html). No retirement/leave signals found. Email directly and confirm whether students are admitted via ECE or CSE.",
+    evidenceNote: "Unchanged Dec 24, 2026 (page itself still dated Fri Oct 31, 2025): dedicated prospective-students page still confirms active status: \"I only take on one or two new doctoral advisees per year... It is quite likely I will [have positions], but I never know... if you want the chance of a position, the best thing is to just apply.\" (people.ece.uw.edu/bilmes/p/pgs/prospective.html). No retirement/leave signals found. Email directly and confirm whether students are admitted via ECE or CSE.",
     funding: "Fully funded (standard UW ECE/CSE PhD).",
     deadline: "Dec 15, 2026 (UW ECE's own admissions page: \"Applications must be completed by December 15\" — recurring wording, not year-labeled; replaces the earlier Allen School proxy) — CLOSED as of Dec 21",
     reqs: ["GRE not accepted", "TOEFL/IELTS/Duolingo intl.", "$90 app fee", "3 LORs", "SOP"],
@@ -1656,7 +1665,7 @@ const SCHOOLS = [
     tier: 3,
     fit: "Co-author of the original \"Data Programming\" weak-supervision paper with Ratner/Ré. Current focus shifted toward efficient/low-precision ML training — less centrally data-centric today.",
     evidence: "moderate",
-    evidenceNote: "Re-checked Dec 21, 2026 — no change. His personal page's news feed still shows nothing past 2024, and his lab site (relax-ml.cs.cornell.edu/team/) remains stale — copyright 2020, still lists him as \"Assistant Professor\" (he's now Associate Professor). No explicit dated recruiting statement (Cornell CS admits by committee, advisor matched after ~1 year), but Google Scholar shows publications through 2026, indicating an active lab despite the stale web presence. Recommend the user verify directly before assuming active recruiting.",
+    evidenceNote: "Re-checked Dec 24, 2026 — no change. His personal page's news feed still shows nothing past 2024, and his lab site (relax-ml.cs.cornell.edu/team/) remains stale — copyright 2020, still lists him as \"Assistant Professor\" (he's now Associate Professor). No explicit dated recruiting statement (Cornell CS admits by committee, advisor matched after ~1 year), but Google Scholar shows publications through 2026, indicating an active lab despite the stale web presence. Recommend the user verify directly before assuming active recruiting.",
     funding: "Fully funded — explicit: tuition, health insurance, and stipend for all CS PhD students.",
     deadline: "Dec 15, 2026 — CLOSED as of Dec 21",
     reqs: ["No GRE", "3 LORs", "SOP + separate 1,000-word Personal Statement", "TOEFL 82 / IELTS 7 intl.", "$105 app fee"],
@@ -1676,7 +1685,7 @@ const SCHOOLS = [
     tier: 3,
     fit: "Trustworthy LLMs (adversarial robustness, multimodal safety) and efficient LLMs. Covers the same trustworthy/efficient-ML strand Prakash did, on the Trustworthy AI theme. Not a core data-curation lab, so Tier 3. Added mainly because recruiting is explicit and the deadline is still open.",
     evidence: "strong",
-    evidenceNote: "Homepage, updated December 2026: \"I anticipate recruiting 1–2 co-advised PhD students for Fall 2027.\" Note co-advised: look for a second UCR faculty member who fits. She cannot answer individual emails from prospective students and asks applicants to apply through UCR graduate admissions.",
+    evidenceNote: "Re-confirmed Dec 24, 2026 — homepage still states: \"I anticipate recruiting 1–2 co-advised PhD students for Fall 2027.\" Note co-advised: look for a second UCR faculty member who fits. She cannot answer individual emails from prospective students and asks applicants to apply through UCR graduate admissions.",
     funding: "UCR CSE: fellowship packages are offered to PhD applicants only; applying by the Jan 5 date gets fellowship consideration. Later applications depend on remaining funds.",
     deadline: "Jan 5, 2027 for fellowship consideration — STILL OPEN (UCR CSE admissions pages, Fall 2027). General deadlines: Mar 1 international / May 1 domestic",
     reqs: ["GRE optional for PhD", "3 LORs", "Single Graduate Statement of Purpose", "TOEFL iBT 80 / IELTS 7 intl.", "App fee $135 domestic / $155 intl."],
